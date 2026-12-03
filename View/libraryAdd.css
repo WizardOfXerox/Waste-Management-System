@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --main-color--: #145220;
+    --submain-color--: #74C476;
+    --alt-submain-color--: #BAE4B3;
+    --text-color--: #EDF8E9;
+    --font-family-inter: 'Inter', sans-serif;
+    --font-family-poppins: 'Poppins', sans-serif;
+    --alt-text-color: rgba(0, 0, 0, 0.822);
+}
+ 
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family-poppins);
+    
+}
+
+
+
+body{
+    
+    width: 100%;
+    min-height: 100vh;
+    background: url('spist_ofc-bg.jpg') center/cover;
+    background-image: linear-gradient(to right,
+     rgb(10, 41, 0, 1) 10%, 
+     rgba(10, 41, 0, 0.8) 30%, 
+     rgba(10, 41, 0, 0.6) 40%, 
+     rgba(10, 41, 0, 0.4) 60%, 
+     rgba(10, 41, 0, 0.2) 65%, 
+     rgba(10, 41, 0, 0.0) 100%), 
+     url('spist_ofc-bg.jpg');
+    
+     backdrop-filter:blur(4px);
+     background-repeat: no-repeat;
+
+}
+
+.icon-box.left {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    top: 3rem;
+    left: 3rem;
+
+}
+
+.icon-box.left img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    background-size: cover;
+}
+
+.icon-box.left h1 {
+    font-family: var(--font-family-inter);
+    color: var(--text-color--);
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -1px;
+    margin-left: 2rem;
+}
+
+.icon-box {
+    text-align: center;
+}
+
+.login-register-texts {
+    position: absolute;
+    top: 40%;
+    left: 15%;
+    color: var(--text-color--);
+    z-index: 10;
+}
+
+.login-register-texts span {
+    font-size: 1.5rem;
+}
+
+.login-register-texts h1 {
+    font-family: var(--font-family-inter);
+    font-weight: 800;
+    font-size: 40px;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.login-register-texts h5 {
+    font-weight: 300;
+    font-size: 20px;
+}
+
+.container {
+    display: flex;
+    max-width: 600px;
+    height: 60dvh;
+    background-color: var(--text-color--);
+    border-radius: 16px;
+    padding: 0.2rem 1rem;
+    position: absolute;
+    top: 50%;
+    right: 15%;
+    transform: translate(-10%, -50%);
+    overflow-y: auto;
+    scrollbar-width: thick;
+    scrollbar-color: var(--main-color--) var(--text-color--);
+    transition: 0.3s ease-in-out;
+
+
+}
+
+.container .card {
+    background-color: transparent;
+    border: none;
+}
+
+.header {
+    display: flex;
+    color: var(--main-color--);
+    justify-content: flex-start;
+    
+}
+
+.header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    background-size: cover;
+}
+
+
+.header h6 {
+    color: var(--alt-text-color);
+    font-size: 16px;
+    margin-top: 16px;
+    font-weight: 500;
+}
+
+
+form .bi-x-lg {
+    position: absolute;
+    left: 88%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-weight: 800;
+    padding: 0.2rem 0.5rem;
+    border-radius: 8px;
+}
+
+form .btn a {
+    color: var(--alt-text-color);
+}
+
+form .bi-x-lg:hover {
+    background-color: rgb(160, 12, 12);
+    color: var(--text-color--);
+
+}
+
+.icon-box {
+    display: flex;
+    margin-bottom: 2rem;
+    color: var(--main-color--);
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.icon-box img{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    background-size: cover;
+}
+
+.icon-box  h6 {
+    color: var(--alt-text-color);
+    font-size: 12px;
+    margin-top: 0.5rem;
+}
+
+.icon-box i {
+    font-size: 1.5rem;
+    
+}
+.icon-box h4 {
+    
+    font-size: 1.5rem;
+    font-weight: 700;
+    
+}
+
+.container form{
+    width: 90%;
+    margin: 0 auto;
+
+}
+
+.form-field {
+    margin-bottom: 1.5rem;
+    
+}
+
+
+.form-field label {
+    font-weight: 600;
+    color: var(--alt-text-color);
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 14px;
+}
+
+.form-field input {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--alt-submain-color--);
+    font-size: 14px;
+
+}
+
+.form-field input:focus {
+    outline: none;
+    border-color: var(--main-color--);
+    box-shadow: 0 0 5px var(--submain-color--);
+}
+
+form ul {
+    display: flex;
+    position: relative;
+    list-style: none;
+    left: -20px;
+    
+}
+form ul h6 {
+    font-size: 14px;
+    font-weight: 600;
+    padding-right: 1rem;
+}
+
+ .fieldset ul li {
+    font-size: 14px;
+    margin-left: 1rem;
+}
+
+.form-field .req {
+    color: red;
+}
+
+.form .addBook {
+    display: flex;
+}
+
+.addBook button {
+    border: 1px solid var(--main-color--);
+    color: var(--main-color--);
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    padding: 0.8rem 0;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 25px;
+
+}
+
+.addBook button:hover {
+    background-color: var(--main-color--);
+    color: var(--text-color--);
+    transition: 0.3s ease-in-out;
+}
+
