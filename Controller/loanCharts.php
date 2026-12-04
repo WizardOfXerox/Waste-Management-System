@@ -52,9 +52,9 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
         echo '<div class="chart-box">';
         echo '<div class="bin-status">
 
-        <i class="bi bi-triangle-fill text-success me-2"></i><span class="h6">Available (&0)</span>
-        <i class="bi bi-triangle-fill text-warning me-2"></i><span class="h6">Nearly Full</span>
-        <i class="bi bi-triangle-fill text-danger me-2"></i><span class="h6">Full</span>
+        <i class="bi bi-triangle-fill text-success me-2"></i><span class="h6">Available <br>(below 70% capacity)</span>
+        <i class="bi bi-triangle-fill text-warning me-2"></i><span class="h6">Nearly Full <br>(70-89% capacity)</span>
+        <i class="bi bi-triangle-fill text-danger me-2"></i><span class="h6">Full<br>(70-89% capacity)</span>
         
         </div>';
         echo '<svg class="line-chart" viewBox="0 0 600 260" role="img" aria-label="Books borrowed per day">';
