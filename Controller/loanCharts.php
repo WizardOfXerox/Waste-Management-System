@@ -47,10 +47,16 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
         echo '<div class="row g-3 mb-3 top-analytics">';
 
         // Activity line chart
-        echo '<div class="col-lg-6"><div class="card w-100 chart-card"><div class="card-body">';
-        echo '<h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-bar-chart-fill  me-2 fs-4"></i> Borrowing Activity — Last '
-            . $days . ' Days</h2>';
+        echo '<div class="col-lg-6"><div class="card w-100 chart-card rounded-1"><div class="card-body">';
+        echo '<h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-bar-chart-fill  me-2 fs-4"></i> Waste Level</h2>';
         echo '<div class="chart-box">';
+        echo '<div class="bin-status">
+
+        <i class="bi bi-triangle-fill text-success me-2"></i><span class="h6">Available (&0)</span>
+        <i class="bi bi-triangle-fill text-warning me-2"></i><span class="h6">Nearly Full</span>
+        <i class="bi bi-triangle-fill text-danger me-2"></i><span class="h6">Full</span>
+        
+        </div>';
         echo '<svg class="line-chart" viewBox="0 0 600 260" role="img" aria-label="Books borrowed per day">';
 
         $left = 50;
@@ -123,7 +129,7 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
         echo '</svg></div></div></div></div>';
 
         // Study-level bar chart
-        echo '<div class="col-lg-6"><div class="card w-100 chart-card"><div class="card-body">';
+        echo '<div class="col-lg-6"><div class="card w-100 chart-card rounded-1"><div class="card-body">';
         echo '<h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-geo-alt-fill  me-2 fs-4"></i> Bin Status</h2>';
         echo '<div class="chart-box"><div class="bar-chart" role="img" aria-label="Borrowed loans by study level">';
 
@@ -233,9 +239,9 @@ function renderLibraryMonitoring(PDO $conn): void
             }
         };
 
-        echo '<div class="row">';
+        echo '<div class="row g-3 mb-3">';
 
-        echo '<div class="col-lg-6"><div class="card shadow-md bot-analytics w-100">';
+        echo '<div class="col-lg-6"><div class="card shadow-md chart-card w-100">';
         echo '<div class="card-body"><h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-trash-fill me-3 fs-4"></i>Trash Bins Monitoring</h2>';
         echo '<div class="table-responsive"><table class="table lms-table table-striped">';
         echo '<thead><tr><th>Book</th><th>Member</th><th>Borrow &amp; Due date</th>';
@@ -245,7 +251,7 @@ function renderLibraryMonitoring(PDO $conn): void
         echo '</tbody></table></div></div></div></div>';
 
         // Recent activities: newest loan records, shown separately.
-        echo '<div class="col-lg-6"><div class="card shadow-md bot-analytics w-100">';
+        echo '<div class="col-lg-6"><div class="card shadow-md chart-card w-100">';
         echo '<div class="card-body"><h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-clock-history me-3 fs-4"></i>Recent Loan Records</h2>';
         echo '<div class="table-responsive"><table class="table lms-table table-striped">';
         echo '<thead><tr><th>Book</th><th>Member</th><th>Borrow &amp; Due date</th>';

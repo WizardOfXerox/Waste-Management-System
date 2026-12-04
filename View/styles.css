@@ -93,6 +93,7 @@
 
 .chart-card.card-body {
     padding: 1rem;
+    border-radius: 8px;
 }
 
 /* ---------- Line chart (SVG) ---------- */
