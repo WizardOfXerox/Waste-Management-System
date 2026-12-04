@@ -5,7 +5,7 @@
 
             <!-- System Abbreviation: LMS (Library Management System) -->
             <div class="card" id="brand">
-                    <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
+                    <img src="../View/waste-mgmt.png" alt="SPIST_logo">
             </div>
 
             <!-- User Information Section -->
@@ -14,72 +14,61 @@
                 <div class="user-info">
 
                     <div class="label-name" id="currentName"></div>
-                    <span class="label-active">Head Librarian</span>           
-                    <span class="label-active">(Super Admin)</span>           
+                    <span class="label-active">Admin</span>           
+                    <!-- <span class="label-active">(Super Admin)</span>            -->
 
                 </div>
             </div>
 
             <button class="nav-link nav-item-lms active" data-section="dashboard" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-grid"></i></span>
-                <span class="description">Dashboard</span> <span class="right-align"> > </span>
+                <span class="description">Dashboard</span> 
+            </button>
+
+            <button class="nav-link nav-item-lms" data-section="borrow" onclick="showSection(this);">
+                <span class="icon"><i class="bi bi-broadcast"></i></span>
+                <span class="description">Live Monitoring</span> 
+            </button>
+
+            <button class="nav-link nav-item-lms" data-section="return" onclick="showSection(this);">
+                    <span class="icon"><i class="bi bi-envelope-open"></i></i></span>
+                <span class="description">Alert Inbox</span> 
+            </button>
+
+            <button class="nav-link nav-item-lms" data-section="faculty" onclick="showSection(this);">
+                <span class="icon"><i class="bi bi-people"></i></span>
+                <span class="description">User Management</span> 
             </button>
 
         
-            <p class="sidebar-section-category">User Management</p>
+            <p class="sidebar-section-category">Waste Management</p>
             
             <button class="nav-link nav-item-lms" data-section="members" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-people"></i></span>
-                <span class="description">Members</span> <span class="right-align"> > </span>
+                <span class="icon"><i class="bi bi-trash"></i></span>
+                <span class="description">Trash Bin </span> 
             </button>
             
 
-            <button class="nav-link nav-item-lms" data-section="faculty" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-person-badge"></i></span>
-                <span class="description">Staff Members</span> <span class="right-align"> > </span>
-            </button>
-
-            <p class="sidebar-section-category">Book Management</p>
-
             <button class="nav-link nav-item-lms" data-section="books" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-book"></i></i></span>
-                <span class="description">Book Accessions</span> <span class="right-align"> > </span>
+                <span class="icon"><i class="bi bi-truck"></i></i></span>
+                <span class="description">Collection</span> 
             </button>
 
-            <button class="nav-link nav-item-lms" data-section="borrowed" onclick="showSection(this);">
-                <span class="icon"> <i class="bi bi-bag-plus"></i></span>
-                <span class="description">Borrowing Books</span> <span class="right-align"> > </span>
-            </button>
-
-
-            <button class="nav-link nav-item-lms" data-section="return" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-arrow-return-left"></i></span>
-                <span class="description">Return Books</span> <span class="right-align"> > </span>
-            </button>
             
             <!-- <p class="sidebar-section-category">Library Activities</p> -->
 
-            <!-- <button class="nav-link nav-item-lms" data-section="activity" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-file-text"></i></span>
-                <span class="description">Activity Log</span> <span class="right-align"> > </span>
-            </button> -->
             
-            <!-- <button class="nav-link nav-item-lms" data-section="reports" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-flag"></i></i></span>
-                <span class="description">Reports</span> <span class="right-align"> > </span>
-            </button> -->
-
-            <!-- <p class="sidebar-section-category"></p>
-
-            <button class="nav-link nav-item-lms" data-section="notifications" onclick="showSection(this);">
-                    <span class="icon"><i class="bi bi-bell"></i></i></span>
-                <span class="description">Notifications</span> <span class="right-align"> > </span>
+            <button class="nav-link nav-item-lms" data-section="reports" onclick="showSection(this);">
+                <span class="icon"><i class="bi bi-bar-chart-line"></i></i></span>
+                <span class="description">Reports and Analytics</span> 
             </button>
+
+            <p class="sidebar-section-category"></p>
 
             <button class="nav-link nav-item-lms" data-section="settings" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-gear"></i></i></span>
-                <span class="description">Settings</span> <span class="right-align"> > </span>
-            </button> -->
+                <span class="description">Settings</span> 
+            </button>
 
 
 
@@ -123,43 +112,43 @@
                 <button class="nav-link nav-item-lms active" data-section="dashboard"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-house"></i></span>
-                    <span class="description">Dashboard</span> <span class="right-align"> > </span>
+                    <span class="description">Dashboard</span> 
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="members"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-people"></i></span>
-                    <span class="description">User Management</span> <span class="right-align"> > </span>
+                    <span class="description">User Management</span> 
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="faculty"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-person-badge"></i></span>
-                    <span class="description">Faculty</span> <span class="right-align"> > </span>
+                    <span class="description">Faculty</span> 
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="books"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-book"></i></span>
-                    <span class="description">Book Accessions</span> <span class="right-align"> > </span>
+                    <span class="description">Book Accessions</span> 
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="borrowed"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-bag"></i></span>
-                    <span class="description">Borrowed List</span> <span class="right-align"> > </span>
+                    <span class="description">Borrowed List</span> 
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="toreturn"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-back"></i></span>
-                    <span class="description">To Return List</span> <span class="right-align"> > </span>
+                    <span class="description">To Return List</span> 
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="returned"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-arrow-return-left"></i></span>
-                    <span class="description"> Returned List</span> <span class="right-align"> > </span>
+                    <span class="description"> Returned List</span> 
                 </button>
             </nav>
 

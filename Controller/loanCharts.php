@@ -48,7 +48,7 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
 
         // Activity line chart
         echo '<div class="col-lg-6"><div class="card w-100 chart-card"><div class="card-body">';
-        echo '<h2 class="h6 card-title">Borrowing Activity — Last '
+        echo '<h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-bar-chart-fill  me-2 fs-4"></i> Borrowing Activity — Last '
             . $days . ' Days</h2>';
         echo '<div class="chart-box">';
         echo '<svg class="line-chart" viewBox="0 0 600 260" role="img" aria-label="Books borrowed per day">';
@@ -124,7 +124,7 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
 
         // Study-level bar chart
         echo '<div class="col-lg-6"><div class="card w-100 chart-card"><div class="card-body">';
-        echo '<h2 class="h6 card-title">Borrowed by Study Level</h2>';
+        echo '<h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-geo-alt-fill  me-2 fs-4"></i> Bin Status</h2>';
         echo '<div class="chart-box"><div class="bar-chart" role="img" aria-label="Borrowed loans by study level">';
 
         if (!$levels) {
@@ -236,7 +236,7 @@ function renderLibraryMonitoring(PDO $conn): void
         echo '<div class="row">';
 
         echo '<div class="col-lg-6"><div class="card shadow-md bot-analytics w-100">';
-        echo '<div class="card-body"><h2 class="h6 card-title">Active Loans</h2>';
+        echo '<div class="card-body"><h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-trash-fill me-3 fs-4"></i>Trash Bins Monitoring</h2>';
         echo '<div class="table-responsive"><table class="table lms-table table-striped">';
         echo '<thead><tr><th>Book</th><th>Member</th><th>Borrow &amp; Due date</th>';
         echo '<th>Return Date</th><th>Fine</th><th>Status</th></tr></thead>';
@@ -246,7 +246,7 @@ function renderLibraryMonitoring(PDO $conn): void
 
         // Recent activities: newest loan records, shown separately.
         echo '<div class="col-lg-6"><div class="card shadow-md bot-analytics w-100">';
-        echo '<div class="card-body"><h2 class="h6 card-title">Recent Loan Records</h2>';
+        echo '<div class="card-body"><h2 class="h6 card-title fs-5 fw-bold"><i class="bi bi-clock-history me-3 fs-4"></i>Recent Loan Records</h2>';
         echo '<div class="table-responsive"><table class="table lms-table table-striped">';
         echo '<thead><tr><th>Book</th><th>Member</th><th>Borrow &amp; Due date</th>';
         echo '<th>Return Date</th><th>Fine</th><th>Status</th></tr></thead>';

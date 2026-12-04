@@ -11,13 +11,23 @@
 
     <!-- //Status-cards -->
     <div class="row card-stat">
+        <div class="col-sm-2">
+            <div class="btn stat-card" data-section="returned" onclick="showSection(this);"
+                style="background-color: #045224; ;">
+                <i class="bi bi-leaf-fill stat-icon"></i>
+                <div>
+                    <?php countReturnedBooks($conn); ?>
+                    <div class="stat-label">Total Waste</div>
+                </div>
+            </div>
+        </div>
         <div class="col-sm-2 ">
-            <div class="btn stat-card" data-section="books" onclick="showSection(this);"
-                style="background-color: #045224;">
-                <i class="bi bi-stack stat-icon"></i>
+            <div class="btn stat-card " data-section="books" onclick="showSection(this);"
+                style="background-color: #268d3c;">
+                <i class="bi bi-trash-fill stat-icon"></i>
                 <div>
                     <?php countBooks($conn); ?>
-                    <div class="stat-label">Total <br> Book Accessions</div>
+                    <div class="stat-label">Total Bins</div>
                 </div>
             </div>
         </div>
@@ -30,43 +40,41 @@
                             </div>
                         </div>
                     </div> -->
-        <div class="col-sm-2">
-            <div class="btn stat-card" data-section="members" onclick="showSection(this);"
-                style="background-color: #287936 ;">
-                <i class="bi bi-people-fill stat-icon"></i>
-                <div>
-                    <?php countMembers($conn); ?>
-                    <div class="stat-label">Registered <br> Members</div>
-                </div>
-            </div>
-        </div>
+
         <div class="col-sm-2">
             <div class="btn stat-card" data-section="faculty" onclick="showSection(this);"
-                style="background-color: #268d3c;">
-                <i class="bi bi-person-badge stat-icon"></i>
+                style="background-color: #3cac20;">
+                <i class="bi bi-exclamation-triangle-fill stat-icon"></i>
                 <div>
                     <?php countFaculty($conn); ?>
-                    <div class="stat-label">Staff <br> Members</div>
+                    <div class="stat-label">Bin Available</div>
                 </div>
             </div>
         </div>
         <div class="col-sm-2">
-            <div class="btn stat-card" data-section="borrowed" onclick="showSection(this);"
-                style="background-color: #58a32d;">
-                <i class="bi bi-bag-plus-fill stat-icon"></i>
+            <div class="btn stat-card bg-warning" data-section="borrowed" onclick="showSection(this);">
+                <i class="bi bi-exclamation-triangle-fill stat-icon"></i>
                 <div>
                     <?php countBorrowedBooks($conn); ?>
-                    <div class="stat-label">Books <br> Borrowed</div>
+                    <div class="stat-label">Nearly Full</div>
                 </div>
             </div>
         </div>
         <div class="col-sm-2">
-            <div class="btn stat-card" data-section="returned" onclick="showSection(this);"
-                style="background-color: #3cac20; ;">
-                <i class="bi bi-back stat-icon"></i>
+            <div class="btn stat-card bg-danger" data-section="returned" onclick="showSection(this);">
+                <i class="bi bi-exclamation-triangle-fill stat-icon"></i>
                 <div>
                     <?php countReturnedBooks($conn); ?>
-                    <div class="stat-label">Books <br> Returned</div>
+                    <div class="stat-label">Fully Loaded</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="btn stat-card bg-info" data-section="returned" onclick="showSection(this);">
+                <i class="bi bi-calendar3 stat-icon"></i>
+                <div>
+                    <?php countReturnedBooks($conn); ?>
+                    <div class="stat-label">Collection</div>
                 </div>
             </div>
         </div>

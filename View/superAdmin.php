@@ -85,7 +85,7 @@ if ($currentUserId === null || $currentAccount != "Admin") {
             </button>
             <div class="sys-sch">
                 <span>Welcome, Administrator!</span>
-                <p> Southern Philippines Institute of Science and Technology</p>
+                <p>Smart Waste Management</p>
             </div>
 
             <div class="date-time">
@@ -139,13 +139,13 @@ if ($currentUserId === null || $currentAccount != "Admin") {
             const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",];
             const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",];
 
-            return `${DAYS[date.getDay()]}, ${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+            return `${DAYS[date.getDay()]}, ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
         }
         setInterval(() => {
             const now = new Date();
 
             dateElement.textContent = formatDate(now);
-            timeElement.textContent = `| ${formatTime(now)}`;
+            timeElement.textContent = ` ${formatTime(now)}`;
 
         }, 200);
 
