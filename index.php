@@ -35,44 +35,74 @@ ob_start();
 ?>
 
 <!-- KPI Row -->
-<div class="row g-3 mb-4 stat-card">
-<div class="col-6 col-xl-3">
-<div class="card card-clean p-3" style="background-color: #268d3c;">
-    <i class="bi bi-trash3-fill"></i>
-    <div class="fs-3 fw-bold text-light"><?= $totalBins ?></div>
-    <small class="text-light"><i class="bi bi-check-circle"></i> Active Waste Bins</small>
-</div>
-</div>
-<div class="col-6 col-xl-3">
-<div class="card card-clean p-3 bg-danger">
-    <i class="bi bi-exclamation-triangle-fill"></i>
-    <div class="text-light small">Capacity Warnings</div>
-    <div class="fs-3 fw-bold text-light"><?= $fullAlerts ?></div>
-    <small class="text-light">Near-full or Full bins</small>
-</div>
-<div class="card card-clean p-3 bg-warning">
-    <i class="bi bi-exclamation-triangle-fill"></i>
-    <div class="text-light small">Capacity Warnings</div>
-    <div class="fs-3 fw-bold text-light"><?= $fullAlerts ?></div>
-    <small class="text-light">Near-full or Full bins</small>
-</div>
-</div>
-<div class="col-6 col-xl-3">
-<div class="card card-clean p-3 bg-info">
-    <i class="bi bi-truck"></i>
-    <div class="text-light small">Collected Today</div>
-    <div class="fs-3 fw-bold text-light"><?= number_format($todayCollected, 2) ?> kg</div>
-    <small class="text-light">Logged pickups</small>
-</div>
-</div>
-<div class="col-6 col-xl-3">
-<div class="card card-clean p-3 bg-warning">
-    <i class="bi bi-calendar-event-fill"></i>
-    <div class="text-light small">Pending Schedules</div>
-    <div class="fs-3 fw-bold text-light"><?= $pendingScheds ?></div>
-    <small class="text-light">Upcoming collections</small>
-</div>
-</div>
+<div class="row card-stat mb-4">
+    <div class="col-sm-2">
+        <div class="btn stat-card" style="background-color: #268d3c;">
+            <i class="bi bi-trash3-fill stat-icon"></i>
+            <div>
+                <div class="fs-3 fw-bold text-light"><?= $totalBins ?></div>
+                <small class="text-light stat-label">Total Bins</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="btn stat-card" style="background-color: #3cac20;">
+            <i class="bi bi-check-circle-fill stat-icon"></i>
+            <div>
+                
+                <div class="fs-3 fw-bold text-light"><?= $fullAlerts ?></div>
+                <small class="text-light stat-label">Available</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="btn stat-card bg-warning">
+            <i class="bi bi-exclamation-triangle-fill stat-icon"></i>
+            <div>
+                
+                <div class="fs-3 fw-bold text-light"><?= $fullAlerts ?></div>
+                <small class="text-light stat-label">Near-full</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="btn stat-card bg-danger">
+            <i class="bi bi-exclamation-triangle-fill stat-icon"></i>
+            <div>
+                
+                <div class="fs-3 fw-bold text-light"><?= $fullAlerts ?></div>
+                <small class="text-light stat-label"> Full bins</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="btn stat-card bg-primary" style="background-color: #045224;">
+            <i class="bi bi-leaf-fill stat-icon"></i>
+            <div>
+            <div class="fs-3 fw-bold text-light "><?= number_format($todayCollected, 2) ?> kg</div>
+                <small class="text-light stat-label">Total Waste Collected </small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2">
+        <div class="btn stat-card bg-info">
+            <i class="bi bi-truck stat-icon"></i>
+            <div>
+                
+                <div class="fs-3 fw-bold text-light "><?= number_format($todayCollected, 2) ?> kg</div>
+                <small class="text-light stat-label">Collected Today</small>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="col-sm-2">
+        <div class="btn stat-card bg-warning">
+            <i class="bi bi-calendar-event-fill stat-icon"></i>
+            <div>
+                <div class="fs-3 fw-bold text-light"><?= $pendingScheds ?></div>
+                <small class="text-light stat-label">Upcoming collections</small>
+            </div>
+        </div>
+    </div> -->
 </div>
 
 <!-- Live Bin Status Cards -->

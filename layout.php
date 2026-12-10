@@ -8,9 +8,9 @@ $navItems = [
     'notifications' => ['file' => 'notifications.php', 'icon' => 'bi-bell',              'label' => 'Notifications & Alerts'],
     'bins'          => ['file' => 'bins.php',          'icon' => 'bi-trash3',            'label' => 'Bin Management'],
     'monitoring'    => ['file' => 'monitoring.php',    'icon' => 'bi-bar-chart-steps',   'label' => 'Waste Level Monitoring'],
-    'records'       => ['file' => 'records.php',       'icon' => 'bi-truck',     'label' => 'Waste Collection Records'],
+    'records'       => ['file' => 'records.php',       'icon' => 'bi-truck',     'label' => 'Collection Management'],
     'schedules'     => ['file' => 'schedules.php',     'icon' => 'bi-calendar-event',    'label' => 'Collection Schedules'],
-    'reports'       => ['file' => 'reports.php',       'icon' => 'bi-file-earmark-bar-graph', 'label' => 'Reports'],
+    'reports'       => ['file' => 'reports.php',       'icon' => 'bi-file-earmark-bar-graph', 'label' => 'Smart Waste Reports'],
 ];
 ?>
 
@@ -20,9 +20,9 @@ $navItems = [
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle) ?> — SWMS</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -30,7 +30,6 @@ $navItems = [
   <div class="container-fluid">
     <div class="row">
       
-      <img src="waste-mgmt.png" alt="Smart Waste Management" class="img-fluid top-sidebar">
       <!-- Left Sidebar Navigation -->
       <aside class="col-12 col-md-3 col-xl-2 px-3 py-3 sidebar">
         <div class="sidebar-user">
@@ -38,11 +37,8 @@ $navItems = [
           <i class="bi bi-person-check avatar"></i>
           <div class="user-info">
             <div class="label-name" id="currentName"></div>
-            <span class="label-user">Admin</span>
+            <span class="label-user">Admin <i class="bi bi-chevron-down fs-5 ms-2"></i> </span>
           </div>
-        </div>
-        <div class="d-flex align-items-center mb-3 pb-2 border-bottom border-secondary">
-          
         </div>
         <nav class="nav flex-column">
           <?php foreach ($navItems as $key => $item): ?>
@@ -59,11 +55,12 @@ $navItems = [
 
       <!-- Main Workspace -->
       <div class="col-12 col-md-9 col-xl-10 px-0 main-col">
-        <header class="bg-white border-bottom px-4 py-5 rounded-4 d-flex justify-content-between align-items-center top-navbar">
+        <header class="px-4 py-5 rounded-4 d-flex justify-content-between align-items-center top-navbar">
           
         <div class="sys-sch ms-3">
+          <img src="waste-mgmt.png" alt="Smart Waste Management" class="img-fluid top-sidebar">
           <h4 class="mb-0 fw-bold sect-title"><?= e($pageTitle) ?></h4>
-          <div class="mt-1 ">Smart Waste Management System</div>
+          <div class="mt-1 swms">Smart Waste Management System</div>
         </div>
 
           <div class="d-flex align-items-center gap-3">
