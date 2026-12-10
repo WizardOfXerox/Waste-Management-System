@@ -40,26 +40,77 @@
 
 
 body {
-    background-color: #f4f6f9;
+    background-color: var(--text-color--);
+    font-family: var(--font-family-poppins);
 }
 
 /* Sidebar */
 
 
 .sidebar {
-    min-height: 100vh;
+    margin-top: 12rem;
+    min-height: 85vh;
     background-color: var(--main-color--);
     color: var(--text-color--);
+    border-radius: 0 12px 0 0;
+    
 }
 
-.sidebar img {
+
+.top-sidebar {
+    position: absolute;
+    top: 1rem;
+    left: 3.5rem;
     margin: 5px auto;
     height: 14dvh;
-    width: 8dvw;
+    width: 10dvw;
     background-position: center;
-    border-radius: 50%;
     background-size: cover;
     background-color: transparent;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    padding: 1.2em 2em;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+    border-radius: 0 12px 0 0;
+    overflow: hidden;
+    background-color: var(--text-color--);
+
+}
+
+
+.sidebar-user .user-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    
+}
+
+.sidebar-user .label-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--main-color--);
+}
+
+.sidebar-user .avatar {
+    display: flex;
+    flex-shrink: 0;
+    margin-left: 1.5rem;
+    margin-right: 2rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--main-color--);
+}
+
+.sidebar-user .label-user {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--alt-text-color);
 }
 
 .sidebar .nav-link {
@@ -75,6 +126,18 @@ body {
     background-color: var(--text-color--);
     color: var(--main-color--);
     font-weight: 600;
+}
+
+.sys-sch {
+    border-left: 4px solid var(--main-color--);
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+}
+
+.fw-bold.sect-title {
+    font-size: clamp(1.2rem, 1.5vw, 1.7rem);
+    color: var(--main-color--);
+
 }
 
 .card-clean {
@@ -127,3 +190,5 @@ body {
     font-size: 1.5rem;
     font-weight: 700;
 }
+
+
