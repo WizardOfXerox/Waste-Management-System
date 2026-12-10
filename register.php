@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 
@@ -134,7 +133,6 @@
     <script src="View/script.js"></script>
 </body>
 
-=======
 <!DOCTYPE html>
 <html lang="en">
 
@@ -270,5 +268,4 @@
     <script src="View/script.js"></script>
 </body>
 
->>>>>>> 7e4370b014a22f39e145f371392d6bf096396bf2
 </html>

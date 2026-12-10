@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <style>
     tbody tr:hover {
         background-color: #f5f5f5;
@@ -75,7 +74,6 @@ try {
             document.getElementById("result").value = rowData['ID']; 
         }
     });
-=======
 <style>
     tbody tr:hover {
         background-color: #f5f5f5;
@@ -152,5 +150,4 @@ try {
             document.getElementById("result").value = rowData['ID']; 
         }
     });
->>>>>>> 7e4370b014a22f39e145f371392d6bf096396bf2
 </script>
