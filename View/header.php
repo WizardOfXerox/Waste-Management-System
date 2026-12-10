@@ -18,13 +18,6 @@
 
     $conn = $connDB->getConn();
 
-    session_start();
-    $currentUserId = $_SESSION['user_id'] ?? null;
-    $currentAccount = $_SESSION['accountType'];
-    if ($currentUserId === null || $currentAccount != "Admin") {
-        header("Location: ../index.php?msg=denied");
-        exit();
-    }
     ?>
 
 

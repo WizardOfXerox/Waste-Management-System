@@ -22,19 +22,7 @@
     </div>
 
     <div class="container">
-        <form action="../Controller/insertBook.php" method="POST">
-            <?php 
-                session_start();
-
-                if ($_SESSION['accountType'] == "Admin") {
-                    echo '<a href="../View/superAdmin.php" aria-label="Return to super admin page">
-                            <i class="bi bi-x-lg"></i>
-                        </a>';
-                } else {
-                    echo '<a href="../View/facultyDash.php" aria-label="Return to staff page">
-                            <i class="bi bi-x-lg"></i>
-                        </a>';
-                } ?>
+        <form action="../Controller/insertBook.php" method="POST"></form>
 
         <div class="header">
             <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">

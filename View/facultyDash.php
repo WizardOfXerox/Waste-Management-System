@@ -31,14 +31,6 @@
     }
 
     $conn = $connDB->getConn();
-
-    session_start();
-    $currentUserId = $_SESSION['user_id'] ?? null;
-    $currentAccount = $_SESSION['accountType'];
-    if ($currentUserId === null || $currentAccount != "Faculty") {
-        header("Location: ../index.php?msg=denied");
-        exit();
-    }
     ?>
 
     <?php if (isset($_SESSION['name'])): ?>

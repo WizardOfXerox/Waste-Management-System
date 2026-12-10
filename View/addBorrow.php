@@ -11,13 +11,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="libraryAdd.css">
 
-    <? session_start();
-    $currentUserId = $_SESSION['user_id'] ?? null;
-    $currentAccount = $_SESSION['accountType'] ?? null;
-    if ($currentUserId === null || $currentAccount != "Admin") {
-        header("Location: ../index.php?msg=denied");
-        exit();
-    } ?>
 </head>
 
 <body>
