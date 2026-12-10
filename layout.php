@@ -33,11 +33,8 @@ $navItems = [
       <!-- Left Sidebar Navigation -->
       <aside class="col-12 col-md-3 col-xl-2 px-3 py-3 sidebar">
         <div class="d-flex align-items-center mb-3 pb-2 border-bottom border-secondary">
-          <i class="bi bi-recycle fs-4 text-success me-2"></i>
-          <div>
-            <div class="fw-bold lh-1">Smart Waste</div>
-            <small class="text-secondary">Management System</small>
-          </div>
+          <img src="waste-mgmt.png" alt="Smart Waste Management">
+          
         </div>
         <nav class="nav flex-column">
           <?php foreach ($navItems as $key => $item): ?>
@@ -55,7 +52,12 @@ $navItems = [
       <!-- Main Workspace -->
       <div class="col-12 col-md-9 col-xl-10 px-0 main-col">
         <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center top-navbar">
+          
           <h4 class="mb-0 fw-bold text-dark"><?= e($pageTitle) ?></h4>
+          <div>
+            <div class="fw-bold lh-1">Smart Waste</div>
+            <small class="text-secondary">Management System</small>
+          </div>
           <div class="d-flex align-items-center gap-3">
             <a href="notifications.php" class="btn btn-outline-secondary btn-sm position-relative">
               <i class="bi bi-bell-fill"></i> Alerts
