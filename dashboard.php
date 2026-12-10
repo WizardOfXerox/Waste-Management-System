@@ -93,36 +93,18 @@ function statusLabel(?string $status): string
     };
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Waste Management Dashboard (BIN_01 &amp; BIN_02)</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-color: #f4f6f9;
-    }
-    .bin-card {
-      border-radius: 0.75rem;
-      box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
-    }
-    .lcd-box {
-      font-family: Consolas, "Courier New", monospace;
-      background-color: #1b2631;
-      color: #7dcea0;
-      border-radius: 0.5rem;
-      padding: 0.75rem;
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
-    .metric-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-  </style>
-</head>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Waste Management Dashboard (BIN_01 &amp; BIN_02)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+  </head>
 <body>
   <nav class="navbar navbar-dark bg-dark mb-4">
     <div class="container">
@@ -210,10 +192,7 @@ function statusLabel(?string $status): string
                   <span class="fw-bold"><?= number_format($fill, 1) ?>%</span>
                 </div>
                 <div class="progress" style="height: 22px;">
-                  <div class="progress-bar <?= $barClass ?>" role="progressbar"
-                       style="width: <?= min(100, max(0, $fill)) ?>%;"
-                       aria-valuenow="<?= $fill ?>" aria-valuemin="0" aria-valuemax="100">
-                    <?= number_format($fill, 0) ?>%
+                  <div class="progress-bar <?= $barClass ?>" role="progressbar" style="width: <?= min(100, max(0, $fill)) ?>%;" aria-valuenow="<?= $fill ?>" aria-valuemin="0" aria-valuemax="100"><?= number_format($fill, 0) ?>%
                   </div>
                 </div>
               </div>
