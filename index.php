@@ -35,33 +35,42 @@ ob_start();
 ?>
 
 <!-- KPI Row -->
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4 stat-card">
 <div class="col-6 col-xl-3">
-<div class="card card-clean p-3">
-    <div class="text-muted small">Active Waste Bins</div>
-    <div class="fs-3 fw-bold"><?= $totalBins ?></div>
-    <small class="text-success"><i class="bi bi-check-circle"></i> Monitored online</small>
-</div>
-</div>
-<div class="col-6 col-xl-3">
-<div class="card card-clean p-3">
-    <div class="text-muted small">Capacity Warnings</div>
-    <div class="fs-3 fw-bold text-danger"><?= $fullAlerts ?></div>
-    <small class="text-muted">Near-full or Full bins</small>
+<div class="card card-clean p-3" style="background-color: #268d3c;">
+    <i class="bi bi-trash3-fill"></i>
+    <div class="fs-3 fw-bold text-light"><?= $totalBins ?></div>
+    <small class="text-light"><i class="bi bi-check-circle"></i> Active Waste Bins</small>
 </div>
 </div>
 <div class="col-6 col-xl-3">
-<div class="card card-clean p-3">
-    <div class="text-muted small">Collected Today</div>
-    <div class="fs-3 fw-bold text-primary"><?= number_format($todayCollected, 2) ?> kg</div>
-    <small class="text-muted">Logged pickups</small>
+<div class="card card-clean p-3 bg-danger">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <div class="text-light small">Capacity Warnings</div>
+    <div class="fs-3 fw-bold text-light"><?= $fullAlerts ?></div>
+    <small class="text-light">Near-full or Full bins</small>
+</div>
+<div class="card card-clean p-3 bg-warning">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <div class="text-light small">Capacity Warnings</div>
+    <div class="fs-3 fw-bold text-light"><?= $fullAlerts ?></div>
+    <small class="text-light">Near-full or Full bins</small>
 </div>
 </div>
 <div class="col-6 col-xl-3">
-<div class="card card-clean p-3">
-    <div class="text-muted small">Pending Schedules</div>
-    <div class="fs-3 fw-bold text-warning"><?= $pendingScheds ?></div>
-    <small class="text-muted">Upcoming collections</small>
+<div class="card card-clean p-3 bg-info">
+    <i class="bi bi-truck"></i>
+    <div class="text-light small">Collected Today</div>
+    <div class="fs-3 fw-bold text-light"><?= number_format($todayCollected, 2) ?> kg</div>
+    <small class="text-light">Logged pickups</small>
+</div>
+</div>
+<div class="col-6 col-xl-3">
+<div class="card card-clean p-3 bg-warning">
+    <i class="bi bi-calendar-event-fill"></i>
+    <div class="text-light small">Pending Schedules</div>
+    <div class="fs-3 fw-bold text-light"><?= $pendingScheds ?></div>
+    <small class="text-light">Upcoming collections</small>
 </div>
 </div>
 </div>
