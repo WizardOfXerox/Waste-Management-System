@@ -1,293 +1,144 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+require_once 'config.php';
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="View/login.css">
+// Latest reading per active bin
+$bins = $pdo->query("
+    SELECT wb.*, sr.fill_percent, sr.weight_kg, sr.distance_cm, sr.ir_detected,
+           sr.bin_status, sr.lcd_message, sr.recorded_at
+    FROM waste_bins wb
+    LEFT JOIN sensor_readings sr ON sr.reading_id = (
+        SELECT s2.reading_id FROM sensor_readings s2 WHERE s2.bin_id = wb.bin_id ORDER BY s2.reading_id DESC LIMIT 1
+    )
+    ORDER BY wb.bin_code ASC
+")->fetchAll();
+
+// Summary KPIs
+$totalBins      = count($bins);
+$fullAlerts     = count(array_filter($bins, fn($b) => in_array($b['bin_status'] ?? '', ['full', 'near_full'], true)));
+$todayCollected = (float)$pdo->query("SELECT COALESCE(SUM(weight_collected_kg), 0) FROM collection_logs WHERE DATE(collected_at) = CURDATE()")->fetchColumn();
+$pendingScheds  = (int)$pdo->query("SELECT COUNT(*) FROM collection_schedules WHERE status = 'scheduled'")->fetchColumn();
+
+// 7-day analytics for Chart.js
+$chartRows = $pdo->query("
+    SELECT DATE(detected_at) AS day_label,
+           COALESCE(SUM(CASE WHEN event_type = 'deposit' THEN weight_added_kg ELSE 0 END), 0) AS deposited_kg
+    FROM waste_records
+    WHERE detected_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+    GROUP BY DATE(detected_at)
+    ORDER BY day_label ASC
+")->fetchAll();
+
+$labels = array_column($chartRows, 'day_label');
+$values = array_map('floatval', array_column($chartRows, 'deposited_kg'));
+
+ob_start();
+?>
+<!-- KPI Row -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="card card-clean p-3">
+      <div class="text-muted small">Active Waste Bins</div>
+      <div class="fs-3 fw-bold"><?= $totalBins ?></div>
+      <small class="text-success"><i class="bi bi-check-circle"></i> Monitored online</small>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card card-clean p-3">
+      <div class="text-muted small">Capacity Warnings</div>
+      <div class="fs-3 fw-bold text-danger"><?= $fullAlerts ?></div>
+      <small class="text-muted">Near-full or Full bins</small>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card card-clean p-3">
+      <div class="text-muted small">Collected Today</div>
+      <div class="fs-3 fw-bold text-primary"><?= number_format($todayCollected, 2) ?> kg</div>
+      <small class="text-muted">Logged pickups</small>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="card card-clean p-3">
+      <div class="text-muted small">Pending Schedules</div>
+      <div class="fs-3 fw-bold text-warning"><?= $pendingScheds ?></div>
+      <small class="text-muted">Upcoming collections</small>
+    </div>
+  </div>
+</div>
+
+<!-- Live Bin Status Cards -->
+<div class="row g-4 mb-4">
+  <?php foreach ($bins as $bin): ?>
     <?php
-    session_start();
-    session_destroy();
-
+      $fill = (float)($bin['fill_percent'] ?? 0);
+      $barColor = $fill >= 90 ? 'bg-danger' : ($fill >= 70 ? 'bg-warning' : 'bg-success');
     ?>
-</head>
-
-<body>
-
-    <div class="icon-box left">
-        <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
-        <h1>SOUTHERN PHILIPPINES INSTITUTE OF SCIENCE AND TECHNOLOGY - ANABU CAMPUS</h1>
+    <div class="col-12 col-lg-6">
+      <div class="card card-clean h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+          <div>
+            <h5 class="mb-0 fw-bold"><?= e($bin['bin_code']) ?></h5>
+            <small class="text-muted"><?= e($bin['location'] ?: 'Unassigned Location') ?></small>
+          </div>
+          <?= statusBadge($bin['bin_status'] ?? null) ?>
+        </div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between small fw-semibold mb-1">
+            <span>Fill Level</span>
+            <span><?= number_format($fill, 1) ?>%</span>
+          </div>
+          <div class="progress mb-3" style="height: 20px;">
+            <div class="progress-bar <?= $barColor ?>" style="width: <?= min(100, max(0, $fill)) ?>%;">
+              <?= number_format($fill, 0) ?>%
+            </div>
+          </div>
+          <div class="row text-center g-2 mb-3">
+            <div class="col-4 bg-light rounded p-2">
+              <div class="small text-muted">Weight</div>
+              <div class="fw-bold"><?= $bin['weight_kg'] !== null ? number_format((float)$bin['weight_kg'], 2) . ' kg' : 'N/A' ?></div>
+            </div>
+            <div class="col-4 bg-light rounded p-2">
+              <div class="small text-muted">Distance</div>
+              <div class="fw-bold"><?= $bin['distance_cm'] !== null ? number_format((float)$bin['distance_cm'], 1) . ' cm' : 'N/A' ?></div>
+            </div>
+            <div class="col-4 bg-light rounded p-2">
+              <div class="small text-muted">IR Sensor</div>
+              <div class="fw-bold"><?= (int)($bin['ir_detected'] ?? 0) === 1 ? 'DETECTED' : 'CLEAR' ?></div>
+            </div>
+          </div>
+          <div class="lcd-screen"><?= e($bin['lcd_message'] ?: 'Waiting for ESP32 telemetry...') ?></div>
+        </div>
+        <div class="card-footer bg-white small text-muted">
+          Last update: <?= e($bin['recorded_at'] ?: 'Never') ?>
+        </div>
+      </div>
     </div>
-    <div class="login-register-texts">
-        <span>WELCOME TO</span>
-        <h1>SPIST - LIBRARY SYSTEM </h1>
-        <h5>Borrow, return, and manage books effortlessly. </h5>
-    </div>
-    
-    <div class="container">
+  <?php endforeach; ?>
+</div>
 
-        <form action="Controller/loginController.php" method="POST">
+<!-- Waste Deposit Analytics Chart -->
+<div class="card card-clean p-4">
+  <h5 class="fw-bold mb-3">7-Day Waste Deposit Trend (kg)</h5>
+  <canvas id="wasteChart" height="90"></canvas>
+</div>
 
-            <div class="icon-box">
-                <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
-            </div>
-            <h3>LOGIN ACCOUNT</h3>
-            
-            <div class="input-group mb-4">
-                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                <input type="email" name="email" id="email" class="form-control" placeholder="Email" required>
-            </div>
-
-            <div class="input-group mb-5">
-                <span class="span input-group-text "><i class="bi bi-lock"></i></span>
-                <input type="password" name="pass" id="pass" class="form-control" placeholder="Password" minlength="8" maxlength="20" required>
-
-                <i class="bi bi-eye-slash log" id="togglePass"></i>
-            </div>
-            
-            <!-- <p class="reset"><a href="reset.php">Forgot your password?</a></span></p> -->
-            <button class="btn btn-md btn-login" type="submit">Login</button>
-
-            <footer> <p class="register">Don't have an account yet? <a href="register.php">Register</a></p></footer>
-
-
-            <div class="modal fade" id="modal" tabindex="-1">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header" style="background-color: rgba(160, 20, 20, 0.95);">
-                            <i class="bi bi-exclamation-diamond-fill me-2 text-white"></i>
-                            <h5 style="color: white;">Login Error</h5>
-                        </div>
-                        <div class="modal-body"
-                            style="text-align: center; background-color:  white; color: rgba(226, 11, 11, 0.952);"
-                            id="message">
-
-                        </div>
-                        <form>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-danger pe-5 ps-5" data-bs-dismiss="modal">OK</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            <div class="modal fade" id="modalSuccess" tabindex="-1">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5>Login</h5>
-                        </div>
-                        <div class="modal-body" style="text-align: center; background-color: white; color: #1a5c2a;"
-                            id="messageSuccess">
-
-                        </div>
-                        <form>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <?php if (isset($_GET['msg'])):
-                if ($_GET['msg'] && $_GET['msg'] == "failed"): ?>
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            document.getElementById("message").innerHTML = "Incorrect email or password, please try again!";
-                            const el = document.getElementById('modal');
-
-                            if (!el) return;
-                            const modal = new bootstrap.Modal(el);
-                            modal.show();
-                        });
-                    </script>
-                <?php endif; endif; ?>
-
-            <?php if (isset($_GET['msg'])):
-                if ($_GET['msg'] && $_GET['msg'] == "success"): ?>
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            document.getElementById("messageSuccess").innerHTML = "Account successfully created!";
-                            const el = document.getElementById('modalSuccess');
-
-                            if (!el) return;
-                            const modal = new bootstrap.Modal(el);
-                            modal.show();
-                        });
-                    </script>
-                <?php endif; endif; ?>
-
-            <?php if (isset($_GET['msg'])):
-                if ($_GET['msg'] && $_GET['msg'] == "denied"): ?>
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            document.getElementById("message").innerHTML = "Access denied";
-                            const el = document.getElementById('modal');
-
-                            if (!el) return;
-                            const modal = new bootstrap.Modal(el);
-                            modal.show();
-                        });
-                    </script>
-                <?php endif; endif; ?>
-        </form>
-    </div>
-
-
-    <script src="View/script.js"></script>
-
-</body>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="View/login.css">
-    <?php
-    session_start();
-    session_destroy();
-
-    ?>
-</head>
-
-<body>
-
-    <div class="icon-box left">
-        <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
-        <h1>SOUTHERN PHILIPPINES INSTITUTE OF SCIENCE AND TECHNOLOGY - ANABU CAMPUS</h1>
-    </div>
-    <div class="login-register-texts">
-        <span>WELCOME TO</span>
-        <h1>SPIST - LIBRARY SYSTEM </h1>
-        <h5>Borrow, return, and manage books effortlessly. </h5>
-    </div>
-    
-    <div class="container">
-
-        <form action="Controller/loginController.php" method="POST">
-
-            <div class="icon-box">
-                <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
-            </div>
-            <h3>LOGIN ACCOUNT</h3>
-            
-            <div class="input-group mb-4">
-                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                <input type="email" name="email" id="email" class="form-control" placeholder="Email" required>
-            </div>
-
-            <div class="input-group mb-5">
-                <span class="span input-group-text "><i class="bi bi-lock"></i></span>
-                <input type="password" name="pass" id="pass" class="form-control" placeholder="Password" minlength="8" maxlength="20" required>
-
-                <i class="bi bi-eye-slash log" id="togglePass"></i>
-            </div>
-            
-            <!-- <p class="reset"><a href="reset.php">Forgot your password?</a></span></p> -->
-            <button class="btn btn-md btn-login" type="submit">Login</button>
-
-            <footer> <p class="register">Don't have an account yet? <a href="register.php">Register</a></p></footer>
-
-
-            <div class="modal fade" id="modal" tabindex="-1">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header" style="background-color: rgba(160, 20, 20, 0.95);">
-                            <i class="bi bi-exclamation-diamond-fill me-2 text-white"></i>
-                            <h5 style="color: white;">Login Error</h5>
-                        </div>
-                        <div class="modal-body"
-                            style="text-align: center; background-color:  white; color: rgba(226, 11, 11, 0.952);"
-                            id="message">
-
-                        </div>
-                        <form>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-danger pe-5 ps-5" data-bs-dismiss="modal">OK</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            <div class="modal fade" id="modalSuccess" tabindex="-1">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5>Login</h5>
-                        </div>
-                        <div class="modal-body" style="text-align: center; background-color: white; color: #1a5c2a;"
-                            id="messageSuccess">
-
-                        </div>
-                        <form>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <?php if (isset($_GET['msg'])):
-                if ($_GET['msg'] && $_GET['msg'] == "failed"): ?>
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            document.getElementById("message").innerHTML = "Incorrect email or password, please try again!";
-                            const el = document.getElementById('modal');
-
-                            if (!el) return;
-                            const modal = new bootstrap.Modal(el);
-                            modal.show();
-                        });
-                    </script>
-                <?php endif; endif; ?>
-
-            <?php if (isset($_GET['msg'])):
-                if ($_GET['msg'] && $_GET['msg'] == "success"): ?>
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            document.getElementById("messageSuccess").innerHTML = "Account successfully created!";
-                            const el = document.getElementById('modalSuccess');
-
-                            if (!el) return;
-                            const modal = new bootstrap.Modal(el);
-                            modal.show();
-                        });
-                    </script>
-                <?php endif; endif; ?>
-
-            <?php if (isset($_GET['msg'])):
-                if ($_GET['msg'] && $_GET['msg'] == "denied"): ?>
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            document.getElementById("message").innerHTML = "Access denied";
-                            const el = document.getElementById('modal');
-
-                            if (!el) return;
-                            const modal = new bootstrap.Modal(el);
-                            modal.show();
-                        });
-                    </script>
-                <?php endif; endif; ?>
-        </form>
-    </div>
-
-
-    <script src="View/script.js"></script>
-
-</body>
-
-</html>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('wasteChart'), {
+  type: 'bar',
+  data: {
+    labels: <?= json_encode($labels ?: ['No Data']) ?>,
+    datasets: [{
+      label: 'Waste Deposited (kg)',
+      data: <?= json_encode($values ?: [0]) ?>,
+      backgroundColor: '#198754',
+      borderRadius: 6
+    }]
+  },
+  options: { responsive: true, scales: { y: { beginAtZero: true } } }
+});
+</script>
+<?php
+$content = ob_get_clean();
+$pageTitle = 'Dashboard & Analytics';
+$activePage = 'dashboard';
+require 'layout.php';
