@@ -136,7 +136,7 @@ setInterval(async () => {
         <div class="card card-clean h-100">
           <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
             <div><h5 class="mb-0 fw-bold">${bin.bin_code}</h5><small class="text-muted">${bin.location || 'Assigned Station'}</small></div>
-            <span class="badge ${bCls}">${bTxt}</span>
+            <span class="badge-status bg-mut ${bCls}">${bTxt}</span>
           </div>
           <div class="card-body">
             <div class="d-flex justify-content-between mb-1 fw-semibold"><span>Fill Percentage</span><span>${fill.toFixed(1)}%</span></div>
@@ -149,7 +149,7 @@ setInterval(async () => {
               </div>
               <div class="col-6 bg-light rounded p-3">
                 <div class="small text-muted">IR & Indicators</div>
-                <div class="mt-1"><span class="badge ${Number(bin.ir_detected) === 1 ? 'bg-primary' : 'bg-secondary'}">IR: ${Number(bin.ir_detected) === 1 ? 'DETECTED' : 'CLEAR'}</span></div>
+                <div class="mt-1"><span class="badge-status ${Number(bin.ir_detected) === 1 ? 'bg-primary' : 'bg-secondary'}">IR: ${Number(bin.ir_detected) === 1 ? 'DETECTED' : 'CLEAR'}</span></div>
                 <small class="text-muted d-block mt-1">LED: ${Number(bin.led_on) === 1 ? 'ON' : 'OFF'} | Buzzer: ${Number(bin.buzzer_on) === 1 ? 'ON' : 'OFF'}</small>
               </div>
             </div>

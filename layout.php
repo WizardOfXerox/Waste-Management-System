@@ -6,6 +6,7 @@ $navItems = [
     'dashboard'     => ['file' => 'index.php',         'icon' => 'bi-columns-gap',      'label' => 'Dashboard & Analytics'],
     'devices'       => ['file' => 'devices.php',       'icon' => 'bi-broadcast-pin',               'label' => 'Sensor & Device Health'],
     'notifications' => ['file' => 'notifications.php', 'icon' => 'bi-bell',              'label' => 'Notifications & Alerts'],
+    'users'         => ['file' => 'users.php',         'icon' => 'bi-people',              'label' => 'User Management'],
     'bins'          => ['file' => 'bins.php',          'icon' => 'bi-trash3',            'label' => 'Bin Management'],
     'monitoring'    => ['file' => 'monitoring.php',    'icon' => 'bi-bar-chart-steps',   'label' => 'Waste Level Monitoring'],
     'records'       => ['file' => 'records.php',       'icon' => 'bi-truck',     'label' => 'Collection Records'],
