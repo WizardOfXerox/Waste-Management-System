@@ -162,14 +162,11 @@ body {
     margin-left: 12rem;
 }
 
-.alert {
+.top-notif {
     position: absolute;
-    top: 5%; right: 20%;
+    top: 5%; 
+    right: 23%;
     padding: 8px 12px;
-}
-
-.alert:hover, .alert i {
-    color: var(--alt-text-color);
 }
 
 
@@ -181,6 +178,18 @@ body {
     font-weight: 500;
     justify-content: flex-end;
     gap: 12px;
+}
+
+.det {
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    transition: 0.2s ease;
+}
+
+.det:hover {
+    text-decoration: underline;
+    border-bottom: 1px solid blue;
 }
 
 /* Stat-cards */
@@ -361,6 +370,35 @@ body {
 
 }
 
+.btn-success {
+    background: var(--table-th--);
+}
+
+.text-success {
+    color: var(--table-th--) !important;
+}
+
+.btn-outline-success {
+    color: var(--table-th--);
+    border-color: var(--table-th--);
+}
+
+.icon-left {
+    margin-left: 1rem;
+    font-size: calc(1.275rem + 0.3vw) !important;
+
+}
+
+.icon-right {
+    margin-right: 1rem;
+    font-size: calc(1.275rem + 0.3vw) !important;
+
+}
+
+.req {
+    --bs-text-opacity: 1;
+        color: rgba(var(--bs-danger-rgb), var(--bs-text-opacity)) !important;
+}
 
 /* .card-header {
     background: var(--add-color--);
@@ -387,3 +425,59 @@ input:focus:not(:focus-visible) {
     font-size: 14px;
     font-weight: 600;
 }
+
+
+/* Modal */
+
+.modal-content {
+    text-align: center;
+    font-family: var(--font-family-inter);
+
+}
+
+.modal-header h3 {
+    font-family: var(--font-family-poppins);
+    font-size: 18px;
+}
+
+.modal-content .btn-close {
+    border: 1px solid #000000;
+    padding: 0.5rem;
+}
+
+.modal-content .btn-close:hover {
+    background-color: red;
+    color: var(--text-color--);
+}
+
+.modal {
+
+    z-index: 1055 !important;
+}
+
+.modal-backdrop {
+    z-index: 1050 !important;
+}
+
+.modal-dialog {
+
+    z-index: 1056 !important;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    margin: auto;
+    padding: auto;
+}
+
+.sidebar-footer {
+    position: relative;
+    top: 30%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    
+
+}
+

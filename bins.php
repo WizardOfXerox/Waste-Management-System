@@ -36,11 +36,11 @@ ob_start();
 <div class="row g-4">
   <div class="col-12 col-lg-4">
     <div class="card card-clean p-4">
-      <h5 class="fw-bold mb-3">Register New Waste Bin</h5>
+      <h5 class="fw-bold mb-3"><i class="bi bi-trash-fill me-2"></i> Register New Waste Bin</h5>
       <form method="post">
         <input type="hidden" name="action" value="add">
         <div class="mb-3">
-          <label class="form-label">Bin Code (must match ESP32)</label>
+          <label class="form-label">Bin Code (must match ESP32) <span class="text-danger">*</span></label>
           <input type="text" name="bin_code" class="form-control" placeholder="e.g. BIN_01" required>
         </div>
         <div class="mb-3">
@@ -54,9 +54,9 @@ ob_start();
 
   <div class="col-12 col-lg-8">
     <div class="card card-clean p-4">
-      <h5 class="fw-bold mb-3">Registered Waste Bins</h5>
+      <h5 class="fw-bold mb-3"><i class="bi bi-check-circle-fill me-2"></i>Registered Waste Bins</h5>
       <div class="table-responsive">
-        <table class="table align-middle">
+        <table class="table lms-table align-middle">
           <thead class="table-light">
             <tr>
               <th>ID</th>
@@ -74,7 +74,7 @@ ob_start();
                   <input type="hidden" name="action" value="update">
                   <input type="hidden" name="bin_id" value="<?= (int)$b['bin_id'] ?>">
                   <td><?= (int)$b['bin_id'] ?></td>
-                  <td class="fw-bold"><?= e($b['bin_code']) ?></td>
+                  <td class="h6"><?= e($b['bin_code']) ?></td>
                   <td><input type="text" name="location" class="form-control form-control-sm" value="<?= e($b['location']) ?>"></td>
                   <td>
                     <div class="form-check form-switch">
@@ -83,7 +83,7 @@ ob_start();
                     </div>
                   </td>
                   <td class="small text-muted"><?= e($b['installed_at']) ?></td>
-                  <td><button type="submit" class="btn btn-sm btn-primary">Save</button></td>
+                  <td><button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-save me-2"></i>Save</button></td>
                 </form>
               </tr>
             <?php endforeach; ?>

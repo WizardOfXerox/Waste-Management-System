@@ -65,9 +65,10 @@ ob_start();
 <div class="card card-clean p-4 mb-4">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
     <div class="btn-group" role="group">
-      <a href="?period=daily" class="btn btn-<?= $period === 'daily' ? 'primary' : 'outline-primary' ?>">Daily</a>
-      <a href="?period=weekly" class="btn btn-<?= $period === 'weekly' ? 'primary' : 'outline-primary' ?>">Weekly</a>
-      <a href="?period=monthly" class="btn btn-<?= $period === 'monthly' ? 'primary' : 'outline-primary' ?>">Monthly</a>
+      <i class="bi bi-clock-history icon-right ms-1"></i>
+      <a href="?period=daily" class="btn btn-<?= $period === 'daily' ? 'primary' : 'outline-primary' ?>"></i>Daily</a>
+      <a href="?period=weekly" class="btn btn-<?= $period === 'weekly' ? 'primary' : 'outline-primary' ?>"></i>Weekly</a>
+      <a href="?period=monthly" class="btn btn-<?= $period === 'monthly' ? 'primary' : 'outline-primary' ?>"></i>Monthly</a>
     </div>
     <div class="d-flex gap-2">
       <a href="?period=<?= e($period) ?>&export=csv" class="btn btn-outline-success btn-sm">
@@ -83,7 +84,7 @@ ob_start();
   <p class="text-muted small mb-4">Generated on <?= date('F d, Y h:i A') ?></p>
 
   <div class="table-responsive">
-    <table class="table table-bordered align-middle">
+    <table class="table table-bordered table-striped lms-table align-middle">
       <thead class="table-light">
         <tr>
           <th>Bin Code</th>
@@ -109,13 +110,13 @@ ob_start();
             $sumPickups += (int)$r['pickup_count'];
           ?>
           <tr>
-            <td class="fw-bold"><?= e($r['bin_code']) ?></td>
+            <td class="h6"><?= e($r['bin_code']) ?></td>
             <td><?= e($r['location'] ?: '-') ?></td>
             <td><?= (int)$r['reading_count'] ?></td>
             <td><?= $r['avg_fill_pct'] !== null ? e($r['avg_fill_pct']) . '%' : 'N/A' ?></td>
             <td><?= $r['peak_fill_pct'] !== null ? e($r['peak_fill_pct']) . '%' : 'N/A' ?></td>
             <td><?= number_format((float)$r['total_deposited_kg'], 3) ?> kg</td>
-            <td class="fw-bold text-success"><?= number_format((float)$r['total_collected_kg'], 3) ?> kg</td>
+            <td class="h6 text-success"><?= number_format((float)$r['total_collected_kg'], 3) ?> kg</td>
             <td><?= (int)$r['pickup_count'] ?></td>
           </tr>
         <?php endforeach; ?>
@@ -133,6 +134,6 @@ ob_start();
 </div>
 <?php
 $content = ob_get_clean();
-$pageTitle = 'Daily / Weekly / Monthly Reports';
+$pageTitle = 'Smart Waste Management Reports';
 $activePage = 'reports';
 require 'layout.php';

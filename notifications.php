@@ -59,7 +59,7 @@ ob_start();
   <!-- Create Manual Notification -->
   <div class="col-12 col-lg-4">
     <div class="card card-clean p-4">
-      <h5 class="fw-bold mb-3"><i class="bi bi-exclamation-triangle-fill text-warning me-3 fs-4"></i>Send / Log Alert</h5>
+      <h5 class="fw-bold mb-3"><i class="bi bi-exclamation-triangle-fill me-3 fs-4"></i>Send / Log Alert</h5>
       
       <form action="#" method="post">
 
@@ -103,7 +103,7 @@ ob_start();
           <label class="form-label">Message<span class="text-danger">*</span></label>
           <textarea name="message" class="form-control" rows="3" maxlength="500" placeholder="Type your message here..." required></textarea>
         </div>
-        <button type="submit" class="btn btn-md btn-outline-primary w-100"> <i class="bi bi-plus me-1"></i>Create Notification</button>
+        <button type="submit" class="btn btn-md btn-primary w-100"> <i class="bi bi-plus-lg me-2"></i>Create Notification</button>
       </form>
     </div>
   </div>
@@ -112,7 +112,7 @@ ob_start();
   <div class="col-12 col-lg-8">
     <div class="card card-clean p-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h5 class="fw-bold mb-0"><i class="bi bi-bell-fill text-warning me-3 fs-4"></i>Notifications & Alerts Log</h5>
+        <h5 class="fw-bold mb-0"><i class="bi bi-bell-fill me-3 fs-4"></i>Notifications & Alerts Log</h5>
         <div class="d-flex gap-2">
           <form method="get" class="d-flex gap-1">
             <select name="type" class="form-select form-select-sm" onchange="this.form.submit()">

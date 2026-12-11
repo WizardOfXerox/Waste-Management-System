@@ -3,14 +3,14 @@
 $unreadCount = getUnreadNotificationCount($pdo);
 
 $navItems = [
-    'dashboard'     => ['file' => 'index.php',         'icon' => 'bi-speedometer2',      'label' => 'Dashboard & Analytics'],
-    'devices'       => ['file' => 'devices.php',       'icon' => 'bi-broadcast',               'label' => 'Sensor & Device Health'],
+    'dashboard'     => ['file' => 'index.php',         'icon' => 'bi-columns-gap',      'label' => 'Dashboard & Analytics'],
+    'devices'       => ['file' => 'devices.php',       'icon' => 'bi-broadcast-pin',               'label' => 'Sensor & Device Health'],
     'notifications' => ['file' => 'notifications.php', 'icon' => 'bi-bell',              'label' => 'Notifications & Alerts'],
     'bins'          => ['file' => 'bins.php',          'icon' => 'bi-trash3',            'label' => 'Bin Management'],
     'monitoring'    => ['file' => 'monitoring.php',    'icon' => 'bi-bar-chart-steps',   'label' => 'Waste Level Monitoring'],
-    'records'       => ['file' => 'records.php',       'icon' => 'bi-truck',     'label' => 'Collection Management'],
+    'records'       => ['file' => 'records.php',       'icon' => 'bi-truck',     'label' => 'Collection Records'],
     'schedules'     => ['file' => 'schedules.php',     'icon' => 'bi-calendar-event',    'label' => 'Collection Schedules'],
-    'reports'       => ['file' => 'reports.php',       'icon' => 'bi-file-earmark-bar-graph', 'label' => 'Smart Waste Reports'],
+    'reports'       => ['file' => 'reports.php',       'icon' => 'bi-file-earmark-bar-graph', 'label' => 'Waste Management Reports'],
 ];
 ?>
 
@@ -33,6 +33,7 @@ $navItems = [
       
       <!-- Left Sidebar Navigation -->
       <aside class="col-12 col-md-3 col-xl-2 px-3 py-3 sidebar">
+        <h1 class="fw-bolder mx-5 py-3"><i class="fa-solid fa-recycle me-3"></i>SWMS</h1>
         <div class="sidebar-user">
           <i class="bi bi-person-check avatar"></i>
 
@@ -54,6 +55,11 @@ $navItems = [
               <?php endif; ?>
             </a>
           <?php endforeach; ?>
+
+        <div class="sidebar-footer mt-5">
+            <button class="btn btn-danger px-5 py-2 mx-4" data-bs-toggle="modal" data-bs-target="#exitModal"><i class="bi bi-box-arrow-left fs-5 me-3 ms-2"></i>Exit System
+            </button>
+        </div>
         </nav>
       </aside>
 
@@ -68,7 +74,7 @@ $navItems = [
         </div>
 
           <div class="d-flex align-items-center gap-3">
-            <a href="notifications.php" class="btn btn-outline-warning  alert">
+            <a href="notifications.php" class="btn btn-sm btn-warning top-notif">
               <i class="bi bi-exclamation-triangle-fill px-1 "></i> Alerts
               <?php if ($unreadCount > 0): ?>
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
@@ -92,7 +98,28 @@ $navItems = [
           <?= $content ?>
         </main>
       </div>
+
     </div>
+
+    <!-- ============== EXIT SYSTEM ============== -->
+        <div class="modal fade" id="exitModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: rgba(160, 20, 20, 0.95);">
+                        <i class="bi bi-exclamation-diamond-fill  bi-exclamation-diamond-lg me-2 text-white"></i>
+                        <h3 style="color: white; margin: auto 4px;">Exit System</h3>
+                        <button class="btn-close me-2" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">Do you really want to exit the system?</div>
+                    <form>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">No</button>
+                            <button type="submit" class="btn btn-sm btn-primary" formaction="../index.php">Yes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   

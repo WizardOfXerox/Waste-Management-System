@@ -38,7 +38,7 @@ ob_start();
 <div class="row card-stat mb-4">
     <div class="col-sm-2">
         <div class="btn stat-card" style="background-color: #268d3c;">
-            <i class="bi bi-trash3-fill stat-icon"></i>
+            <i class="bi bi-trash-fill stat-icon"></i>
             <div>
                 <div class="fs-3 fw-bold text-light"><?= $totalBins ?></div>
                 <small class="text-light stat-label">Total Bins</small>
@@ -80,7 +80,7 @@ ob_start();
             <i class="bi bi-leaf-fill stat-icon"></i>
             <div>
             <div class="fs-3 fw-bold text-light "><?= number_format($todayCollected, 2) ?> kg</div>
-                <small class="text-light stat-label">Total Waste Collected </small>
+                <small class="text-light stat-label">Total Waste </small>
             </div>
         </div>
     </div>
@@ -119,7 +119,7 @@ ob_start();
             
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
             <div>
-                <h5 class="mb-0 fw-bold"><i class="bi bi-trash3-fill text-success me-2 fs-4"></i><?= e($bin['bin_code']) ?></h5>
+                <h5 class="mb-0 fw-bold"><i class="bi bi-trash-fill me-2 fs-4"></i><?= e($bin['bin_code']) ?></h5>
                 <small class="text-muted"><?= e($bin['location'] ?: 'Unassigned Location') ?></small>
             </div>
             <?= statusBadge($bin['bin_status'] ?? null) ?>
@@ -173,7 +173,8 @@ ob_start();
         <div class="col-lg-6">
             <div class="card shadow-md bot-analytics w-100">
                 <div class="card-body">
-                    <h2 class="h6 card-title ms-2 mt-2"><i class="bi bi-clock-history me-2"></i> Recent Waste Management Activities</h2>
+                    <h2 class="h6 card-title ms-2 mt-2"><i class="bi bi-clock-history fs-4 me-3"></i> Recent Waste Management Activities</h2>
+                    <span class=""><a href="#"  class="text-decoration-none det">View details <i class="bi bi-arrow-right-short"></i></a></span>
                     <div class="table-responsive">
                         <table class="table lms-table table-striped">
                             <thead>
@@ -211,7 +212,8 @@ ob_start();
         <div class="col-lg-6">
             <div class="card shadow-md bot-analytics w-100">
                 <div class="card-body">
-                    <h2 class="h6 card-title ms-2  mt-2"> <i class="bi bi-trash3-fill me-2"></i>Trash Bin Monitoring</h2>
+                    <h2 class="h6 card-title ms-2  mt-2"> <i class="bi bi-trash-fill fs-4 me-3"></i>Trash Bin Monitoring</h2>
+                    <span class=""><a href="#"  class="text-decoration-none det">View details <i class="bi bi-arrow-right-short"></i></a></span>
                     <div class="table-responsive">
                         <table class="table lms-table table-striped">
                             <thead>
