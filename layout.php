@@ -38,7 +38,7 @@ $navItems = [
 
           <div class="user-info">
             <div class="label-name" id="currentName"></div>
-            <span class="label-user fs-4 fw-bold">Julius <i class="bi bi-chevron-down fs-5 ms-2"></i> </span>
+            <span class="label-user fs-5 fw-bold">Julius <i class="bi bi-chevron-down fs-5 ms-2"></i> </span>
             <span class="label-user">Admin</span>
           </div>
 
@@ -68,8 +68,8 @@ $navItems = [
         </div>
 
           <div class="d-flex align-items-center gap-3">
-            <a href="notifications.php" class="btn btn-warning btn-sm alert">
-              <i class="bi bi-bell-fill px-1"></i> Alerts
+            <a href="notifications.php" class="btn btn-outline-warning  alert">
+              <i class="bi bi-exclamation-triangle-fill px-1 "></i> Alerts
               <?php if ($unreadCount > 0): ?>
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                   <?= $unreadCount ?>

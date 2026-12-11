@@ -165,7 +165,13 @@ body {
 .alert {
     position: absolute;
     top: 5%; right: 20%;
+    padding: 8px 12px;
 }
+
+.alert:hover, .alert i {
+    color: var(--alt-text-color);
+}
+
 
 .date-time {
     display: flex;
@@ -347,4 +353,37 @@ body {
     color: rgba(255, 0, 0, 0.747);
     border-radius: 20px;
 
+}
+.badge-mut {
+    background-color: rgba(92, 91, 91, 0.596);
+    color: rgba(255, 255, 255, 0.747);
+    border-radius: 20px;
+
+}
+
+
+/* .card-header {
+    background: var(--add-color--);
+} */
+
+.bg-danger {
+    background-color: #145220;
+}
+
+
+form input:focus {
+    outline: none;
+    border: none;
+
+ 
+} 
+
+input:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.form-label {
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
 }

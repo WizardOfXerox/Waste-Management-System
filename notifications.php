@@ -59,20 +59,22 @@ ob_start();
   <!-- Create Manual Notification -->
   <div class="col-12 col-lg-4">
     <div class="card card-clean p-4">
-      <h5 class="fw-bold mb-3">Send / Log Alert</h5>
-      <form method="post">
-        <input type="hidden" name="action" value="create_manual">
+      <h5 class="fw-bold mb-3"><i class="bi bi-exclamation-triangle-fill text-warning me-3 fs-4"></i>Send / Log Alert</h5>
+      
+      <form action="#" method="post">
+
+        <input type="hidden" name="action" value="create_manual"/>
+          <div class="mb-2">
+            <label class="form-label">Related Bin (Optional)</label>
+              <select name="bin_id" class="form-select">
+                <option value="">System-Wide (No Specific Bin)</option>
+                <?php foreach ($bins as $b): ?>
+                  <option value="<?= (int)$b['bin_id'] ?>"><?= e($b['bin_code']) ?></option>
+                <?php endforeach; ?>
+              </select>
+          </div>
         <div class="mb-2">
-          <label class="form-label">Related Bin (Optional)</label>
-          <select name="bin_id" class="form-select">
-            <option value="">System-Wide (No Specific Bin)</option>
-            <?php foreach ($bins as $b): ?>
-              <option value="<?= (int)$b['bin_id'] ?>"><?= e($b['bin_code']) ?></option>
-            <?php endforeach; ?>
-          </select>
-        </div>
-        <div class="mb-2">
-          <label class="form-label">Notification Type</label>
+          <label class="form-label">Notification Type <span class="text-danger">*</span></label>
           <select name="notification_type" class="form-select">
             <option value="system">system</option>
             <option value="bin_near_full">bin_near_full</option>
@@ -82,7 +84,7 @@ ob_start();
           </select>
         </div>
         <div class="mb-2">
-          <label class="form-label">Channel</label>
+          <label class="form-label">Channel<span class="text-danger">*</span></label>
           <select name="channel" class="form-select">
             <option value="dashboard">dashboard</option>
             <option value="email">email</option>
@@ -94,14 +96,14 @@ ob_start();
           <input type="text" name="recipient" class="form-control" placeholder="Email, phone, or staff name">
         </div>
         <div class="mb-2">
-          <label class="form-label">Title</label>
+          <label class="form-label">Title<span class="text-danger">*</span></label>
           <input type="text" name="title" class="form-control" maxlength="120" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Message</label>
-          <textarea name="message" class="form-control" rows="3" maxlength="500" required></textarea>
+          <label class="form-label">Message<span class="text-danger">*</span></label>
+          <textarea name="message" class="form-control" rows="3" maxlength="500" placeholder="Type your message here..." required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary w-100">Create Notification</button>
+        <button type="submit" class="btn btn-md btn-outline-primary w-100"> <i class="bi bi-plus me-1"></i>Create Notification</button>
       </form>
     </div>
   </div>
@@ -110,7 +112,7 @@ ob_start();
   <div class="col-12 col-lg-8">
     <div class="card card-clean p-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h5 class="fw-bold mb-0">Notifications & Alerts Log</h5>
+        <h5 class="fw-bold mb-0"><i class="bi bi-bell-fill text-warning me-3 fs-4"></i>Notifications & Alerts Log</h5>
         <div class="d-flex gap-2">
           <form method="get" class="d-flex gap-1">
             <select name="type" class="form-select form-select-sm" onchange="this.form.submit()">
@@ -122,7 +124,7 @@ ob_start();
           </form>
           <form method="post">
             <input type="hidden" name="action" value="mark_all_read">
-            <button type="submit" class="btn btn-sm btn-outline-success">Mark All Read</button>
+            <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-check-circle me-1"></i>Mark All Read</button>
           </form>
         </div>
       </div>
