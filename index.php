@@ -278,17 +278,6 @@ function renderBinMonitorStatusBadge(?string $status): string
 
         <!-- Recent Activities and Trash Bin Monitoring -->
 
-<<<<<<< HEAD
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="card shadow-md bot-analytics w-100">
-                <div class="card-body">
-                    <h2 class="h6 card-title ms-2 mt-2"><i class="bi bi-clock-history fs-4 me-3"></i> Recent Waste Management Activities</h2>
-                    <span class=""><a href="#"  class="text-decoration-none det">View details <i class="bi bi-arrow-right-short"></i></a></span>
-                    <div class="table-responsive">
-                        <table class="table lms-table table-striped">
-                            <thead>
-=======
     <div class="row g-4">
     <!-- Recent Waste Management Activities -->
     <div class="col-lg-6">
@@ -309,7 +298,6 @@ function renderBinMonitorStatusBadge(?string $status): string
                         </thead>
                         <tbody>
                             <?php if (empty($recentActivities)): ?>
->>>>>>> d470d62ca2d9cf54977cb2124128bdc687502925
                                 <tr>
                                     <td colspan="4" class="text-center text-muted py-4">No recent activities found.</td>
                                 </tr>
