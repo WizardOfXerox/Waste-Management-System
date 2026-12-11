@@ -88,7 +88,7 @@ $navItems = [
           </div>
         </header>
 
-        <main class="p-4">
+        <main class="p-4 main-content">
           <?= $content ?>
         </main>
       </div>
