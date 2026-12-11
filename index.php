@@ -84,7 +84,7 @@ ob_start();
             </div>
         </div>
     </div>
-    <div class="col-sm-2">
+    <!-- <div class="col-sm-2">
         <div class="btn stat-card bg-info">
             <i class="bi bi-truck stat-icon"></i>
             <div>
@@ -93,73 +93,165 @@ ob_start();
                 <small class="text-light stat-label">Collected Today</small>
             </div>
         </div>
-    </div>
-    <!-- <div class="col-sm-2">
-        <div class="btn stat-card bg-warning">
+    </div> -->
+    <div class="col-sm-2">
+        <div class="btn stat-card bg-info">
             <i class="bi bi-calendar-event-fill stat-icon"></i>
             <div>
                 <div class="fs-3 fw-bold text-light"><?= $pendingScheds ?></div>
-                <small class="text-light stat-label">Upcoming collections</small>
+                <small class="text-light stat-label">Collections</small>
             </div>
         </div>
-    </div> -->
+    </div>
 </div>
 
+
+
 <!-- Live Bin Status Cards -->
-<div class="row g-4 mb-4">
-<?php foreach ($bins as $bin): ?>
-<?php
-    $fill = (float)($bin['fill_percent'] ?? 0);
-    $barColor = $fill >= 90 ? 'bg-danger' : ($fill >= 70 ? 'bg-warning' : 'bg-success');
-?>
-<div class="col-12 col-lg-6">
-    <div class="card card-clean h-100">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-        <div>
-        <h5 class="mb-0 fw-bold"><?= e($bin['bin_code']) ?></h5>
-        <small class="text-muted"><?= e($bin['location'] ?: 'Unassigned Location') ?></small>
+<div class="row g-4 mb-5">
+    <?php foreach ($bins as $bin): ?>
+    <?php
+        $fill = (float)($bin['fill_percent'] ?? 0);
+        $barColor = $fill >= 90 ? 'bg-danger' : ($fill >= 70 ? 'bg-warning' : 'bg-success');
+    ?>
+    <div class="col-12 col-lg-6">
+        <div class="card card-clean h-100">
+            
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <div>
+                <h5 class="mb-0 fw-bold"><i class="bi bi-trash3-fill text-success me-2 fs-4"></i><?= e($bin['bin_code']) ?></h5>
+                <small class="text-muted"><?= e($bin['location'] ?: 'Unassigned Location') ?></small>
+            </div>
+            <?= statusBadge($bin['bin_status'] ?? null) ?>
         </div>
-        <?= statusBadge($bin['bin_status'] ?? null) ?>
+        <div class="card-body ">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+                <span class="fs-6"><i class="bi bi-bar-chart-steps me-2"></i>Fill Level</span>
+                <span class="fs-6"><?= number_format($fill, 1) ?>%</span>
+            </div>
+            <div class="progress mb-3 mt-2" style="height: 40px;">
+                <div class="progress-bar <?= $barColor ?>" style="width: <?= min(100, max(0, $fill)) ?>%;">
+                    <?= number_format($fill, 0) ?>%
+                </div>
+            </div>
+            <div class="row text-center g-2 mb-3">
+                <div class="col-4 bg-light rounded p-2 mt-3">
+                    <i class="fa-solid fa-weight-hanging"></i>
+                    <div class="small text-muted mt-2">Weight</div>
+                    <div class="fw-bold"><?= $bin['weight_kg'] !== null ? number_format((float)$bin['weight_kg'], 2) . ' kg' : 'N/A' ?></div>
+                </div>
+                <div class="col-4 bg-light rounded p-2">
+                    <i class="bi bi-arrows fs-4 text-black"></i>
+                    <div class="small text-muted">Distance</div>
+                    <div class="fw-bold"><?= $bin['distance_cm'] !== null ? number_format((float)$bin['distance_cm'], 1) . ' cm' : 'N/A' ?></div>
+                </div>
+                <div class="col-4 bg-light rounded p-2">
+                    <i class="bi bi-broadcast-pin fs-4 text-primary"></i>
+                    <div class="small text-muted">IR Sensor</div>
+                    <div class="fw-bold"><?= (int)($bin['ir_detected'] ?? 0) === 1 ? 'DETECTED' : 'CLEAR' ?></div>
+                </div>
+            </div>
+            <div class="lcd-screen mb-2"><?= e($bin['lcd_message'] ?: 'Waiting for ESP32 telemetry...') ?></div>
+        </div>
+        <div class="card-footer bg-warning small text-muted p-2">
+            <span class="fw-bold mx-3"><i class="bi bi-exclamation-circle-fill fs-5 me-2"></i>Last update:  </span><?= e($bin['recorded_at'] ?: 'Never') ?>
+        </div>
+        </div>
     </div>
-    <div class="card-body">
-        <div class="d-flex justify-content-between small fw-semibold mb-1">
-        <span>Fill Level</span>
-        <span><?= number_format($fill, 1) ?>%</span>
-        </div>
-        <div class="progress mb-3" style="height: 20px;">
-        <div class="progress-bar <?= $barColor ?>" style="width: <?= min(100, max(0, $fill)) ?>%;">
-            <?= number_format($fill, 0) ?>%
-        </div>
-        </div>
-        <div class="row text-center g-2 mb-3">
-        <div class="col-4 bg-light rounded p-2">
-            <div class="small text-muted">Weight</div>
-            <div class="fw-bold"><?= $bin['weight_kg'] !== null ? number_format((float)$bin['weight_kg'], 2) . ' kg' : 'N/A' ?></div>
-        </div>
-        <div class="col-4 bg-light rounded p-2">
-            <div class="small text-muted">Distance</div>
-            <div class="fw-bold"><?= $bin['distance_cm'] !== null ? number_format((float)$bin['distance_cm'], 1) . ' cm' : 'N/A' ?></div>
-        </div>
-        <div class="col-4 bg-light rounded p-2">
-            <div class="small text-muted">IR Sensor</div>
-            <div class="fw-bold"><?= (int)($bin['ir_detected'] ?? 0) === 1 ? 'DETECTED' : 'CLEAR' ?></div>
-        </div>
-        </div>
-        <div class="lcd-screen"><?= e($bin['lcd_message'] ?: 'Waiting for ESP32 telemetry...') ?></div>
-    </div>
-    <div class="card-footer bg-white small text-muted">
-        Last update: <?= e($bin['recorded_at'] ?: 'Never') ?>
-    </div>
-    </div>
-</div>
-<?php endforeach; ?>
+    <?php endforeach; ?>
 </div>
 
 <!-- Waste Deposit Analytics Chart -->
-<div class="card card-clean p-4">
-<h5 class="fw-bold mb-3">7-Day Waste Deposit Trend (kg)</h5>
-<canvas id="wasteChart" height="90"></canvas>
-</div>
+<!-- <div class="card card-clean p-4">
+<h5 class="fw-bold mb-3"><i class="fa-solid fa-truck me-2 text-primary fs-4"></i>7-Day Waste Deposit Trend (kg)</h5>
+<canvas id="wasteChart" height="100"></canvas>
+</div> -->
+
+        <!-- Recent Activities and Trash Bin Monitoring -->
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow-md bot-analytics w-100">
+                <div class="card-body">
+                    <h2 class="h6 card-title ms-2 mt-2"><i class="bi bi-clock-history me-2"></i> Recent Waste Management Activities</h2>
+                    <div class="table-responsive">
+                        <table class="table lms-table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Activity</th>
+                                    <th>Details</th>
+                                    <th>Waste Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2026-11-12 12:00:00</td>
+                                    <td>Sensor Update</td>
+                                    <td>BIN-01: 30%</td>
+                                    <td><span class="badge-status badge-low ms-3">Low</span></td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>2026-11-12 12:00:00</td>
+                                    <td>Sensor Update</td>
+                                    <td>BIN-01: 30%</td>
+                                    <td><span class="badge-status badge-low ms-3">Low</span></td>
+                                    
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- // Trash Bin Monitoring. -->
+        <div class="col-lg-6">
+            <div class="card shadow-md bot-analytics w-100">
+                <div class="card-body">
+                    <h2 class="h6 card-title ms-2  mt-2"> <i class="bi bi-trash3-fill me-2"></i>Trash Bin Monitoring</h2>
+                    <div class="table-responsive">
+                        <table class="table lms-table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Bin ID</th>
+                                    <th>Fill Level</th>
+                                    <th>Weight</th>
+                                    <th>Distance</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>BIN_01</td>
+                                    <td>30%</td>
+                                    <td>5.2 kg</td>
+                                    <td>120 cm</td>
+                                    <td><span class="badge-status badge-low">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>BIN_01</td>
+                                    <td>30%</td>
+                                    <td>5.2 kg</td>
+                                    <td>120 cm</td>
+                                    <td><span class="badge-status badge-low">Available</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+
+
+
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>

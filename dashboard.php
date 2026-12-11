@@ -102,6 +102,7 @@ function statusLabel(?string $status): string
     <title>Smart Waste Management Dashboard (BIN_01 &amp; BIN_02)</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/f4985fb1b7.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="styles.css">
     
   </head>
@@ -173,6 +174,7 @@ function statusLabel(?string $status): string
           $recordedAt = htmlspecialchars($bin['recorded_at'] ?? 'Never');
           $barClass = $fill >= 90 ? 'bg-danger' : ($fill >= 70 ? 'bg-warning' : 'bg-success');
         ?>
+
         <div class="col-12 col-lg-6" data-bin-code="<?= $code ?>">
           <div class="card bin-card h-100">
             <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
@@ -180,7 +182,7 @@ function statusLabel(?string $status): string
                 <h5 class="mb-0 fw-bold"><?= $code ?></h5>
                 <small class="text-muted"><?= $loc ?></small>
               </div>
-              <span class="badge <?= statusBadgeClass($status) ?> fs-6 px-3 py-2">
+              <span class="badge-status <?= statusBadgeClass($status) ?> fs-6 px-3 py-2">
                 <?= htmlspecialchars(statusLabel($status)) ?>
               </span>
             </div>
@@ -200,7 +202,7 @@ function statusLabel(?string $status): string
               <div class="row text-center g-3 mb-3">
                 <div class="col-6">
                   <div class="p-3 bg-light rounded">
-                    <div class="text-muted small">Weight</div>
+                    <div class="text-muted small"><i class="fa-solid fa-weight-hanging"></i> Weight</div>
                     <div class="metric-value"><?= htmlspecialchars($weight) ?></div>
                     <small class="text-muted">Dist: <?= htmlspecialchars($dist) ?></small>
                   </div>

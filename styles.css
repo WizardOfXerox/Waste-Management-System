@@ -9,6 +9,7 @@
     --text-color--: #EDF8E9;
     --actual-main-color--: #238b45;
     --alt-text-color: rgba(0, 0, 0, 0.822);
+    --table-th--: #3cac20;
 
 
 
@@ -96,7 +97,7 @@ body {
 
 .sidebar-user .label-user {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--alt-text-color);
 }
 
@@ -147,6 +148,21 @@ body {
 
 .sys-sch h4, .sys-sch div {
     margin-left: 12rem;
+}
+
+.alert {
+    position: absolute;
+    top: 5%; right: 20%;
+}
+
+.date-time {
+    display: flex;
+    position: absolute;
+    top: 6%; right: 3rem;
+    font-size: 16px;
+    font-weight: 500;
+    justify-content: flex-end;
+    gap: 12px;
 }
 
 /* Stat-cards */
@@ -217,14 +233,14 @@ body {
 .card-clean {
     border: none;
     border-radius: 0.75rem;
-    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
     
 }
 
 .lcd-screen {
     font-family: Consolas, "Courier New", monospace;
-    background-color: #16222a;
-    color: #7dcea0;
+    background-color: #16222aec;
+    color: #19db6d;
     padding: 0.65rem 0.85rem;
     border-radius: 0.5rem;
     font-size: 0.88rem;
@@ -268,3 +284,55 @@ body {
 }
 
 
+/* Table */
+
+.table {
+    margin-top: 12px;
+}
+
+
+.lms-table thead th {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px;
+    white-space: nowrap;
+    background-color: var(--table-th--);
+    color: var(--text-color--);
+}
+
+
+.lms-table tbody tr td {
+    font-family: var(--font-family-inter);
+    font-size: 14px;
+    padding: 1rem 0.8rem;
+    
+}
+
+
+
+/* Badge */
+
+.badge-status {
+    font-size: 11px;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 8px 12px;
+    
+}
+
+.badge-low {
+    background-color: rgba(0, 128, 0, 0.205);
+    color: var(--actual-main-color--);
+}
+
+.badge-nearly {
+    background-color: rgba(231, 155, 13, 0.26);
+    color: orange;
+}
+
+.badge-full {
+    background-color: rgba(255, 0, 0, 0.192);
+    color: rgba(255, 0, 0, 0.747);
+    border-radius: 20px;
+
+}

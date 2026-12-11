@@ -115,7 +115,7 @@ CREATE TABLE `waste_bins` (
 INSERT INTO `waste_bins` (`bin_id`, `bin_code`, `location`, `is_active`, `installed_at`) VALUES
 (1, 'BIN_01', 'Bin 1 - General / Dry Waste', 1, '2026-12-10 17:35:06'),
 (2, 'BIN_02', 'Bin 2 - Recyclable / Wet Waste', 1, '2026-12-10 17:35:06');
-
+x
 -- --------------------------------------------------------
 
 --
