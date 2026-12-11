@@ -35,7 +35,11 @@ $navItems = [
       <!-- Left Sidebar Navigation -->
       <aside class="col-12 col-md-3 col-xl-2 px-3 py-3 sidebar">
 <<<<<<< HEAD
+<<<<<<< HEAD
         <h1 class="fw-bolder mx-3 py-3"><i class="fa-solid fa-recycle me-3"></i>SWMS</h1>
+=======
+        <h1 class="fw-bolder mx-5 py-3"><i class="fa-solid fa-recycle me-3"></i>SWMS</h1>
+>>>>>>> 0bc94594c68a00aa2c96da7f52ff038237a2e731
 =======
         <h1 class="fw-bolder mx-5 py-3"><i class="fa-solid fa-recycle me-3"></i>SWMS</h1>
 >>>>>>> 0bc94594c68a00aa2c96da7f52ff038237a2e731
