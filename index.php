@@ -333,52 +333,6 @@ function renderBinMonitorStatusBadge(?string $status): string
                 </div>
             </div>
         </div>
-<<<<<<< HEAD
-
-
-        <!-- // Trash Bin Monitoring. -->
-        <div class="col-lg-6">
-            <div class="card shadow-md bot-analytics w-100">
-                <div class="card-body">
-                    <h2 class="h6 card-title ms-2  mt-2"> <i class="bi bi-trash-fill fs-4 me-3"></i>Trash Bin Monitoring</h2>
-                    <span class=""><a href="#"  class="text-decoration-none det">View details <i class="bi bi-arrow-right-short"></i></a></span>
-                    <div class="table-responsive">
-                        <table class="table lms-table table-striped">
-                            <thead>
-                                <tr>
-                                    <th>Bin ID</th>
-                                    <th>Fill Level</th>
-                                    <th>Weight</th>
-                                    <th>Distance</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>BIN_01</td>
-                                    <td>30%</td>
-                                    <td>5.2 kg</td>
-                                    <td>120 cm</td>
-                                    <td><span class="badge-status badge-low">Available</span></td>
-                                </tr>
-                                <tr>
-                                    <td>BIN_01</td>
-                                    <td>30%</td>
-                                    <td>5.2 kg</td>
-                                    <td>120 cm</td>
-                                    <td><span class="badge-status badge-low">Available</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-
-=======
->>>>>>> d470d62ca2d9cf54977cb2124128bdc687502925
     </div>
 
     <!-- Trash Bin Monitoring -->
