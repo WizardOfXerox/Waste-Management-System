@@ -56,12 +56,12 @@ ob_start();
   <!-- Log Collection Pickup -->
   <div class="col-12 col-lg-6">
     <div class="card card-clean p-4 h-100">
-      <h5 class="fw-bold mb-3">Record Bin Collection Pickup</h5>
+      <h5 class="fw-bold mb-3"><i class="fa-solid fa-truck me-3"></i>Record Bin Collection Pickup</h5>
       <form method="post">
         <input type="hidden" name="form_type" value="collection_log">
         <div class="row g-2">
           <div class="col-md-6 mb-2">
-            <label class="form-label">Bin</label>
+            <label class="form-label">Bin <span class="req">*</span></label>
             <select name="bin_id" class="form-select" required>
               <?php foreach ($bins as $b): ?>
                 <option value="<?= (int)$b['bin_id'] ?>"><?= e($b['bin_code']) ?> — <?= e($b['location']) ?></option>
@@ -69,11 +69,11 @@ ob_start();
             </select>
           </div>
           <div class="col-md-6 mb-2">
-            <label class="form-label">Collected By</label>
+            <label class="form-label">Collected By <span class="req">*</span></label>
             <input type="text" name="collected_by" class="form-control" placeholder="Collector name" required>
           </div>
           <div class="col-md-6 mb-2">
-            <label class="form-label">Weight Collected (kg)</label>
+            <label class="form-label">Weight Collected (kg) <span class="req">*</span></label>
             <input type="number" step="0.001" name="weight_collected_kg" class="form-control" required>
           </div>
           <div class="col-md-6 mb-2">
@@ -81,7 +81,7 @@ ob_start();
             <input type="text" name="notes" class="form-control" placeholder="Optional remarks">
           </div>
         </div>
-        <button type="submit" class="btn btn-success mt-2">Save Collection Log</button>
+        <button type="submit" class="btn btn-success mt-2"><i class="bi bi-save me-2"></i>Save Collection Log</button>
       </form>
     </div>
   </div>
@@ -89,12 +89,12 @@ ob_start();
   <!-- Log Manual Waste Deposit/Removal -->
   <div class="col-12 col-lg-6">
     <div class="card card-clean p-4 h-100">
-      <h5 class="fw-bold mb-3">Manual Waste Event Entry</h5>
+      <h5 class="fw-bold mb-3"><i class="bi bi-list-task icon-right"></i>Manual Waste Event Entry</h5>
       <form method="post">
         <input type="hidden" name="form_type" value="waste_record">
         <div class="row g-2">
           <div class="col-md-6 mb-2">
-            <label class="form-label">Bin</label>
+            <label class="form-label">Bin <span class="req">*</span></label>
             <select name="bin_id" class="form-select" required>
               <?php foreach ($bins as $b): ?>
                 <option value="<?= (int)$b['bin_id'] ?>"><?= e($b['bin_code']) ?></option>
@@ -102,7 +102,7 @@ ob_start();
             </select>
           </div>
           <div class="col-md-6 mb-2">
-            <label class="form-label">Event Type</label>
+            <label class="form-label">Event Type <span class="req">*</span></label>
             <select name="event_type" class="form-select">
               <option value="deposit">Deposit</option>
               <option value="removed">Removed</option>
@@ -110,15 +110,15 @@ ob_start();
             </select>
           </div>
           <div class="col-md-6 mb-2">
-            <label class="form-label">Weight (kg)</label>
+            <label class="form-label">Weight (kg) <span class="req">*</span></label>
             <input type="number" step="0.001" name="weight_added_kg" class="form-control" required>
           </div>
           <div class="col-md-6 mb-2">
-            <label class="form-label">Waste Type</label>
+            <label class="form-label">Waste Type <span class="req">*</span></label>
             <input type="text" name="waste_type" class="form-control" placeholder="e.g. Plastic, Paper, Organic">
           </div>
         </div>
-        <button type="submit" class="btn btn-primary mt-2">Save Waste Record</button>
+        <button type="submit" class="btn btn-primary mt-2"><i class="bi bi-save me-2"></i>Save Waste Record</button>
       </form>
     </div>
   </div>
@@ -126,9 +126,9 @@ ob_start();
 
 <!-- Collection Logs Table -->
 <div class="card card-clean p-4 mb-4">
-  <h5 class="fw-bold mb-3">Completed Collection Logs</h5>
+  <h5 class="fw-bold mb-3"><i class="bi bi-list-check icon-right"></i>Completed Collection Logs</h5>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table class="table table-hover lms-table align-middle">
       <thead class="table-light">
         <tr><th>Log #</th><th>Bin</th><th>Collected At</th><th>Collected By</th><th>Weight (kg)</th><th>Notes</th></tr>
       </thead>
@@ -150,9 +150,9 @@ ob_start();
 
 <!-- Sensor/Manual Waste Records Table -->
 <div class="card card-clean p-4">
-  <h5 class="fw-bold mb-3">Waste Deposit & Event Records</h5>
+  <h5 class="fw-bold mb-3"><i class="bi bi-activity icon-right"></i>Waste Deposit & Event Records</h5>
   <div class="table-responsive">
-    <table class="table table-sm table-hover align-middle">
+    <table class="table table-sm lms-table table-hover align-middle">
       <thead class="table-light">
         <tr><th>Record #</th><th>Bin</th><th>Detected At</th><th>Event</th><th>Weight (kg)</th><th>Category</th><th>Notes</th></tr>
       </thead>

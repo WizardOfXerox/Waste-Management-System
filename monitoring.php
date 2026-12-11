@@ -44,26 +44,28 @@ ob_start();
       <div class="card card-clean h-100">
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
           <div>
-            <h5 class="mb-0 fw-bold"><?= e($bin['bin_code']) ?></h5>
+            <h5 class="mb-0 fw-bold"><i class="bi bi-trash-fill me-2 fs-4"></i><?= e($bin['bin_code']) ?></h5>
             <small class="text-muted"><?= e($bin['location'] ?: 'Assigned Station') ?></small>
           </div>
           <?= statusBadge($bin['bin_status'] ?? null) ?>
         </div>
         <div class="card-body">
           <div class="d-flex justify-content-between mb-1 fw-semibold">
-            <span>Fill Percentage</span>
-            <span><?= number_format($fill, 1) ?>%</span>
+            <span class="h6"><i class="bi bi-bar-chart-steps me-2"></i>Fill Percentage</span>
+            <span class="h6"><?= number_format($fill, 1) ?>%</span>
           </div>
-          <div class="progress mb-3" style="height: 24px;">
+          <div class="progress mb-3" style="height: 40px;">
             <div class="progress-bar <?= $barClass ?>" style="width: <?= min(100, max(0, $fill)) ?>%;"><?= number_format($fill, 0) ?>%</div>
           </div>
           <div class="row text-center g-2 mb-3">
             <div class="col-6 bg-light rounded p-3">
+              <i class="fa-solid fa-weight-scale fs-4 mb-3"></i>
               <div class="small text-muted">Load Cell Weight</div>
               <div class="fs-4 fw-bold"><?= $bin['weight_kg'] !== null ? number_format((float)$bin['weight_kg'], 2) . ' kg' : 'N/A' ?></div>
               <small class="text-muted">Ultrasonic: <?= $bin['distance_cm'] !== null ? number_format((float)$bin['distance_cm'], 1) . ' cm' : 'N/A' ?></small>
             </div>
             <div class="col-6 bg-light rounded p-3">
+              <i class="bi bi-broadcast-pin fs-4 text-primary mb-3  "></i>
               <div class="small text-muted">IR & Indicators</div>
               <div class="mt-1">
                 <span class="badge <?= (int)($bin['ir_detected'] ?? 0) === 1 ? 'bg-primary' : 'bg-secondary' ?>">
@@ -84,12 +86,19 @@ ob_start();
 </div>
 
 <div class="card card-clean p-4">
-  <h5 class="fw-bold mb-3">Latest 15 Raw Sensor Readings</h5>
+  <h5 class="fw-bold mb-3"><i class="bi bi-broadcast-pin fs-4 me-3"></i>Raw Sensor Readings</h5>
   <div class="table-responsive">
-    <table class="table table-sm table-hover align-middle">
+    <table class="table table-sm table-hover lms-table align-middle">
       <thead class="table-light">
         <tr>
-          <th>Bin</th><th>Time</th><th>Dist (cm)</th><th>Fill %</th><th>Weight (kg)</th><th>IR</th><th>Status</th><th>LCD Message</th>
+          <th>Bin</th>
+          <th>Time</th>
+          <th>Dist (cm)</th>
+          <th>Fill %</th>
+          <th>Weight (kg)</th>
+          <th>IR</th>
+          <th>Status</th>
+          <th>LCD Message</th>
         </tr>
       </thead>
       <tbody>
@@ -127,11 +136,11 @@ setInterval(async () => {
         <div class="card card-clean h-100">
           <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
             <div><h5 class="mb-0 fw-bold">${bin.bin_code}</h5><small class="text-muted">${bin.location || 'Assigned Station'}</small></div>
-            <span class="badge ${bCls}">${bTxt}</span>
+            <span class="badge-status bg-mut ${bCls}">${bTxt}</span>
           </div>
           <div class="card-body">
             <div class="d-flex justify-content-between mb-1 fw-semibold"><span>Fill Percentage</span><span>${fill.toFixed(1)}%</span></div>
-            <div class="progress mb-3" style="height: 24px;"><div class="progress-bar ${barClass}" style="width: ${Math.min(100, Math.max(0, fill))}%;">${Math.round(fill)}%</div></div>
+            <div class="progress mb-3" style="height: 40px;"><div class="progress-bar ${barClass}" style="width: ${Math.min(100, Math.max(0, fill))}%;">${Math.round(fill)}%</div></div>
             <div class="row text-center g-2 mb-3">
               <div class="col-6 bg-light rounded p-3">
                 <div class="small text-muted">Load Cell Weight</div>
@@ -140,13 +149,14 @@ setInterval(async () => {
               </div>
               <div class="col-6 bg-light rounded p-3">
                 <div class="small text-muted">IR & Indicators</div>
-                <div class="mt-1"><span class="badge ${Number(bin.ir_detected) === 1 ? 'bg-primary' : 'bg-secondary'}">IR: ${Number(bin.ir_detected) === 1 ? 'DETECTED' : 'CLEAR'}</span></div>
+                <div class="mt-1"><span class="badge-status ${Number(bin.ir_detected) === 1 ? 'bg-primary' : 'bg-secondary'}">IR: ${Number(bin.ir_detected) === 1 ? 'DETECTED' : 'CLEAR'}</span></div>
                 <small class="text-muted d-block mt-1">LED: ${Number(bin.led_on) === 1 ? 'ON' : 'OFF'} | Buzzer: ${Number(bin.buzzer_on) === 1 ? 'ON' : 'OFF'}</small>
               </div>
             </div>
             <div class="lcd-screen">${bin.lcd_message || 'No LCD message'}</div>
           </div>
-          <div class="card-footer bg-white small text-muted">Recorded at: ${bin.recorded_at || 'Never'}</div>
+          <div class="card-footer bg-warning small text-muted p-2">
+          <span class="fw-bold mx-3"><i class="bi bi-exclamation-circle-fill fs-5 me-2"></i>Recorded at: </span>  ${bin.recorded_at || 'Never'}</div>
         </div>
       </div>`;
   }).join('');

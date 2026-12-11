@@ -32,13 +32,122 @@ $labels = array_column($chartRows, 'day_label');
 $values = array_map('floatval', array_column($chartRows, 'deposited_kg'));
 
 ob_start();
+
+$activitiesSql = "
+    SELECT * FROM (
+        SELECT
+            sr.recorded_at AS event_time,
+            'Sensor Update' AS activity,
+            CONCAT(wb.bin_code, ': ', COALESCE(CONCAT(ROUND(sr.fill_percent, 0), '%'), 'N/A')) AS details,
+            COALESCE(sr.fill_percent, 0) AS fill_pct,
+            sr.bin_status AS raw_status
+        FROM sensor_readings sr
+        JOIN waste_bins wb ON wb.bin_id = sr.bin_id
+
+        UNION ALL
+
+        SELECT
+            wr.detected_at AS event_time,
+            CASE wr.event_type
+                WHEN 'deposit' THEN 'Waste Deposit'
+                WHEN 'removed' THEN 'Waste Removed'
+                ELSE 'Manual Entry'
+            END AS activity,
+            CONCAT(
+                wb.bin_code, ': ',
+                COALESCE(CONCAT(ROUND(wr.weight_added_kg, 2), ' kg'), '0 kg'),
+                CASE WHEN wr.waste_type IS NOT NULL AND wr.waste_type != ''
+                    THEN CONCAT(' (', wr.waste_type, ')') ELSE '' END
+            ) AS details,
+            NULL AS fill_pct,
+            NULL AS raw_status
+        FROM waste_records wr
+        JOIN waste_bins wb ON wb.bin_id = wr.bin_id
+
+        UNION ALL
+
+        SELECT
+            cl.collected_at AS event_time,
+            'Collection Pickup' AS activity,
+            CONCAT(
+                wb.bin_code, ': ',
+                COALESCE(CONCAT(ROUND(cl.weight_collected_kg, 2), ' kg'), '0 kg'),
+                CASE WHEN cl.collected_by IS NOT NULL AND cl.collected_by != ''
+                    THEN CONCAT(' by ', cl.collected_by) ELSE '' END
+            ) AS details,
+            0 AS fill_pct,
+            'normal' AS raw_status
+        FROM collection_logs cl
+        JOIN waste_bins wb ON wb.bin_id = cl.bin_id
+    ) AS combined_activities
+    ORDER BY event_time DESC
+    LIMIT 10
+";
+$recentActivities = $pdo->query($activitiesSql)->fetchAll();
+
+// Trash Bin Monitoring (latest reading per bin)
+$binMonitoringSql = "
+    SELECT
+        wb.bin_id,
+        wb.bin_code,
+        wb.location,
+        wb.is_active,
+        sr.fill_percent,
+        sr.weight_kg,
+        sr.distance_cm,
+        sr.bin_status,
+        sr.recorded_at
+    FROM waste_bins wb
+    LEFT JOIN sensor_readings sr
+        ON sr.reading_id = (
+            SELECT s2.reading_id
+            FROM sensor_readings s2
+            WHERE s2.bin_id = wb.bin_id
+            ORDER BY s2.reading_id DESC
+            LIMIT 1
+        )
+    ORDER BY wb.bin_code ASC
+";
+$binMonitoringRows = $pdo->query($binMonitoringSql)->fetchAll();
+
+function renderWasteLevelBadge(?float $fillPct, ?string $rawStatus): string
+{
+    if ($rawStatus === 'error') {
+        return '<span class="badge bg-dark">Error</span>';
+    }
+    if ($fillPct === null) {
+        return '<span class="badge bg-secondary">N/A</span>';
+    }
+    if ($fillPct >= 90) {
+        return '<span class="badge bg-danger">Full</span>';
+    }
+    if ($fillPct >= 70) {
+        return '<span class="badge bg-warning text-dark">High</span>';
+    }
+    if ($fillPct >= 35) {
+        return '<span class="badge bg-info text-dark">Medium</span>';
+    }
+    return '<span class="badge bg-success">Low</span>';
+}
+
+function renderBinMonitorStatusBadge(?string $status): string
+{
+    return match ($status) {
+        'full'      => '<span class="badge bg-danger">Full</span>',
+        'near_full' => '<span class="badge bg-warning text-dark">Nearly Full</span>',
+        'error'     => '<span class="badge bg-dark">Error</span>',
+        'normal'    => '<span class="badge bg-success">Available</span>',
+        default     => '<span class="badge bg-secondary">No Data</span>',
+    };
+}
+
 ?>
 
 <!-- KPI Row -->
 <div class="row card-stat mb-4">
     <div class="col-sm-2">
         <div class="btn stat-card" style="background-color: #268d3c;">
-            <i class="bi bi-trash3-fill stat-icon"></i>
+            <i class="bi bi-trash-fill stat-icon"></i>
             <div>
                 <div class="fs-3 fw-bold text-light"><?= $totalBins ?></div>
                 <small class="text-light stat-label">Total Bins</small>
@@ -80,7 +189,7 @@ ob_start();
             <i class="bi bi-leaf-fill stat-icon"></i>
             <div>
             <div class="fs-3 fw-bold text-light "><?= number_format($todayCollected, 2) ?> kg</div>
-                <small class="text-light stat-label">Total Waste Collected </small>
+                <small class="text-light stat-label">Total Waste </small>
             </div>
         </div>
     </div>
@@ -119,7 +228,7 @@ ob_start();
             
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
             <div>
-                <h5 class="mb-0 fw-bold"><i class="bi bi-trash3-fill text-success me-2 fs-4"></i><?= e($bin['bin_code']) ?></h5>
+                <h5 class="mb-0 fw-bold"><i class="bi bi-trash-fill me-2 fs-4"></i><?= e($bin['bin_code']) ?></h5>
                 <small class="text-muted"><?= e($bin['location'] ?: 'Unassigned Location') ?></small>
             </div>
             <?= statusBadge($bin['bin_status'] ?? null) ?>
@@ -169,49 +278,71 @@ ob_start();
 
         <!-- Recent Activities and Trash Bin Monitoring -->
 
+<<<<<<< HEAD
     <div class="row">
         <div class="col-lg-6">
             <div class="card shadow-md bot-analytics w-100">
                 <div class="card-body">
-                    <h2 class="h6 card-title ms-2 mt-2"><i class="bi bi-clock-history me-2"></i> Recent Waste Management Activities</h2>
+                    <h2 class="h6 card-title ms-2 mt-2"><i class="bi bi-clock-history fs-4 me-3"></i> Recent Waste Management Activities</h2>
+                    <span class=""><a href="#"  class="text-decoration-none det">View details <i class="bi bi-arrow-right-short"></i></a></span>
                     <div class="table-responsive">
                         <table class="table lms-table table-striped">
                             <thead>
+=======
+    <div class="row g-4">
+    <!-- Recent Waste Management Activities -->
+    <div class="col-lg-6">
+        <div class="card card-clean shadow-sm w-100 h-100">
+            <div class="card-body">
+                <h2 class="h6 card-title ms-2 mt-2 mb-3">
+                    <i class="bi bi-clock-history me-2"></i>Recent Waste Management Activities
+                </h2>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Activity</th>
+                                <th>Details</th>
+                                <th>Waste Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($recentActivities)): ?>
+>>>>>>> 0bc94594c68a00aa2c96da7f52ff038237a2e731
                                 <tr>
-                                    <th>Date &amp; Time</th>
-                                    <th>Activity</th>
-                                    <th>Details</th>
-                                    <th>Waste Level</th>
+                                    <td colspan="4" class="text-center text-muted py-4">No recent activities found.</td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>2026-11-12 12:00:00</td>
-                                    <td>Sensor Update</td>
-                                    <td>BIN-01: 30%</td>
-                                    <td><span class="badge-status badge-low ms-3">Low</span></td>
-                                    
-                                </tr>
-                                <tr>
-                                    <td>2026-11-12 12:00:00</td>
-                                    <td>Sensor Update</td>
-                                    <td>BIN-01: 30%</td>
-                                    <td><span class="badge-status badge-low ms-3">Low</span></td>
-                                    
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                            <?php else: ?>
+                                <?php foreach ($recentActivities as $act): ?>
+                                    <tr>
+                                        <td class="small text-nowrap"><?= e($act['event_time']) ?></td>
+                                        <td class="fw-semibold"><?= e($act['activity']) ?></td>
+                                        <td><?= e($act['details']) ?></td>
+                                        <td>
+                                            <?= renderWasteLevelBadge(
+                                                $act['fill_pct'] !== null ? (float)$act['fill_pct'] : null,
+                                                $act['raw_status'] ?? null
+                                            ) ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
+<<<<<<< HEAD
+<<<<<<< HEAD
 
 
         <!-- // Trash Bin Monitoring. -->
         <div class="col-lg-6">
             <div class="card shadow-md bot-analytics w-100">
                 <div class="card-body">
-                    <h2 class="h6 card-title ms-2  mt-2"> <i class="bi bi-trash3-fill me-2"></i>Trash Bin Monitoring</h2>
+                    <h2 class="h6 card-title ms-2  mt-2"> <i class="bi bi-trash-fill fs-4 me-3"></i>Trash Bin Monitoring</h2>
+                    <span class=""><a href="#"  class="text-decoration-none det">View details <i class="bi bi-arrow-right-short"></i></a></span>
                     <div class="table-responsive">
                         <table class="table lms-table table-striped">
                             <thead>
@@ -247,7 +378,65 @@ ob_start();
 
 
 
+=======
+>>>>>>> d470d62ca2d9cf54977cb2124128bdc687502925
+=======
+>>>>>>> 0bc94594c68a00aa2c96da7f52ff038237a2e731
     </div>
+
+    <!-- Trash Bin Monitoring -->
+    <div class="col-lg-6">
+        <div class="card card-clean shadow-sm w-100 h-100">
+            <div class="card-body">
+                <h2 class="h6 card-title ms-2 mt-2 mb-3">
+                    <i class="bi bi-trash3-fill me-2"></i>Trash Bin Monitoring
+                </h2>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Bin ID</th>
+                                <th>Fill Level</th>
+                                <th>Weight</th>
+                                <th>Distance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($binMonitoringRows)): ?>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">No bins registered.</td>
+                                </tr>
+                            <?php else: ?>
+                                <?php foreach ($binMonitoringRows as $row): ?>
+                                    <tr>
+                                        <td class="fw-bold"><?= e($row['bin_code']) ?></td>
+                                        <td>
+                                            <?= $row['fill_percent'] !== null
+                                                ? e(rtrim(rtrim(number_format((float)$row['fill_percent'], 1), '0'), '.')) . '%'
+                                                : 'N/A' ?>
+                                        </td>
+                                        <td>
+                                            <?= $row['weight_kg'] !== null
+                                                ? e(number_format((float)$row['weight_kg'], 2)) . ' kg'
+                                                : 'N/A' ?>
+                                        </td>
+                                        <td>
+                                            <?= $row['distance_cm'] !== null
+                                                ? e(number_format((float)$row['distance_cm'], 1)) . ' cm'
+                                                : 'N/A' ?>
+                                        </td>
+                                        <td><?= renderBinMonitorStatusBadge($row['bin_status'] ?? null) ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 

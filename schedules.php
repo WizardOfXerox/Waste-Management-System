@@ -73,12 +73,12 @@ ob_start();
 
 <div class="row g-4">
   <div class="col-12 col-lg-4">
-    <div class="card card-clean p-4">
-      <h5 class="fw-bold mb-3">Schedule New Collection</h5>
+    <div class="card card-clean p-4 fs-4">
+      <h5 class="fw-bold mb-3 "><i class="bi bi-calendar-event icon-right"></i>Schedule New Collection</h5>
       <form method="post">
         <input type="hidden" name="action" value="create">
         <div class="mb-3">
-          <label class="form-label">Target Waste Bin</label>
+          <label class="form-label">Target Waste Bin <span class="req">*</span></label>
           <select name="bin_id" class="form-select" required>
             <?php foreach ($bins as $b): ?>
               <option value="<?= (int)$b['bin_id'] ?>"><?= e($b['bin_code']) ?> — <?= e($b['location']) ?></option>
@@ -86,29 +86,35 @@ ob_start();
           </select>
         </div>
         <div class="mb-3">
-          <label class="form-label">Scheduled Date & Time</label>
+          <label class="form-label">Scheduled Date & Time <span class="req">*</span></label>
           <input type="datetime-local" name="scheduled_at" class="form-control" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Assigned Collector</label>
+          <label class="form-label">Assigned Collector <span class="req">*</span></label>
           <input type="text" name="assigned_to" class="form-control" placeholder="e.g. Utility Team A" required>
         </div>
         <div class="mb-3">
           <label class="form-label">Notes</label>
-          <textarea name="notes" class="form-control" rows="2"></textarea>
+          <textarea name="notes" class="form-control" placeholder="Type your notes... " rows="2"></textarea>
         </div>
-        <button type="submit" class="btn btn-success w-100">Create Schedule</button>
+        <button type="submit" class="btn btn-success w-100"><i class="bi bi-plus-lg me-2"></i>Create Schedule</button>
       </form>
     </div>
   </div>
 
   <div class="col-12 col-lg-8">
     <div class="card card-clean p-4">
-      <h5 class="fw-bold mb-3">Collection Schedules</h5>
+      <h5 class="fw-bold mb-3"><i class="bi bi-calendar3 icon-right"></i>Collection Schedules</h5>
       <div class="table-responsive">
-        <table class="table align-middle">
+        <table class="table align-middle table-striped lms-table">
           <thead class="table-light">
-            <tr><th>ID</th><th>Bin</th><th>Scheduled At</th><th>Assigned To</th><th>Status</th><th>Actions</th></tr>
+            <tr>
+              <th>ID</th>
+              <th>Bin</th>
+              <th>Scheduled At</th>
+              <th>Assigned To</th>
+              <th>Status</th>
+              <th>Actions</th></tr>
           </thead>
           <tbody>
             <?php foreach ($schedules as $s): ?>
