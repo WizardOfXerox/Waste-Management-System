@@ -3,10 +3,10 @@
 $unreadCount = getUnreadNotificationCount($pdo);
 
 $navItems = [
-    'dashboard'     => ['file' => 'index.php',         'icon' => 'bi-columns-gap',      'label' => 'Dashboard & Analytics'],
+    'dashboard'     => ['file' => 'landing.php',         'icon' => 'bi-columns-gap',      'label' => 'Dashboard & Analytics'],
     'devices'       => ['file' => 'devices.php',       'icon' => 'bi-broadcast-pin',               'label' => 'Sensor & Device Health'],
     'notifications' => ['file' => 'notifications.php', 'icon' => 'bi-bell',              'label' => 'Notifications & Alerts'],
-    'users'         => ['file' => 'users.php',         'icon' => 'bi-people',              'label' => 'User Management'],
+    // 'users'         => ['file' => 'users.php',         'icon' => 'bi-people',              'label' => 'User Management'],
     'bins'          => ['file' => 'bins.php',          'icon' => 'bi-trash3',            'label' => 'Bin Management'],
     'monitoring'    => ['file' => 'monitoring.php',    'icon' => 'bi-bar-chart-steps',   'label' => 'Waste Level Monitoring'],
     'records'       => ['file' => 'records.php',       'icon' => 'bi-truck',     'label' => 'Collection Records'],
@@ -115,7 +115,7 @@ $navItems = [
                     <form>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">No</button>
-                            <button type="submit" class="btn btn-sm btn-primary" formaction="../index.php">Yes</button>
+                            <button type="submit" class="btn btn-sm btn-primary" formaction="index.php">Yes</button>
                         </div>
                     </form>
                 </div>
